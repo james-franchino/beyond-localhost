@@ -28,6 +28,13 @@ under open-source licenses.
 - Usage: Code snippets, terminal commands, and technical typography.
 - License notice: assets/fonts/jetbrains-mono/LICENSE.txt
 
+## GitHub Logo
+
+- Source: https://github.com/logos
+- Usage: Links to the Beyond Localhost GitHub repository.
+- GitHub's logo is a trademark of GitHub, Inc.
+- Used to identify and link to the project's GitHub repository.
+
 ### License Notices
 
 ISC License
