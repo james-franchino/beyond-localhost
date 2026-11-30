@@ -75,7 +75,413 @@
     </header>
 
     <!-- Main page content -->
-    <main id="main-content" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1">
+      <!-- Server introduction -->
+      <section class="hero server-hero" aria-labelledby="server-heading">
+        <div class="container">
+          <div class="hero-content">
+            <img
+              src="assets/icons/server.svg"
+              alt=""
+              width="48"
+              height="48"
+              class="profile-icon"
+            />
+
+            <p class="eyebrow">Unraid &middot; Storage &middot; Media</p>
+
+            <h1 id="server-heading">Meet Destiny</h1>
+
+            <p>
+              Named after the ancient ship in
+              <cite>Stargate Universe</cite>, Destiny is appropriately equipped
+              with aging hardware and just keeps chugging along, doing what it
+              was meant to do.
+            </p>
+
+            <p>
+              Destiny started life as an inexpensive, off-the-shelf HP desktop
+              that I picked up around 2017. I bought it specifically to run
+              Unraid because I wanted a media server and an easy way to play
+              around with Docker containers. Believe it or not, at the time I
+              had absolutely no interest in learning Docker or Docker Compose. I
+              just wanted to set it and forget it.
+            </p>
+
+            <p>
+              My original storage configuration consisted of a single external
+              14 TB hard drive. No cache drive, no storage array, nothing fancy.
+            </p>
+
+            <p>
+              As I became more interested in Docker, I started bypassing
+              Unraid's built-in Community Applications in favor of managing
+              containers myself with Docker Compose. It was clumsy, things broke
+              more often, but I learned quite a bit in the process.
+            </p>
+
+            <p>
+              Over the years, I've upgraded the RAM, expanded the storage, and
+              gradually shifted my more demanding applications and experiments
+              over to
+              <a href="daedalus.html">Daedalus</a>.
+            </p>
+
+            <p>
+              These days, Destiny is back to doing what I originally wanted it
+              to do: downloading and serving media, managing my storage, and
+              providing a home for my backups. That original 14 TB hard drive is
+              even still around, now serving as the parity drive for my 40 TB
+              storage array.
+            </p>
+
+            <p>
+              I've essentially come full circle. I wanted a server I could set
+              and forget, spent years doing the exact opposite, and now have a
+              server I can mostly set and forget.
+            </p>
+
+            <p class="hero-closing">
+              Much like its namesake, Destiny just keeps going.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destiny at a glance -->
+      <section class="profile-stats" aria-label="Destiny at a glance">
+        <div class="container">
+          <dl class="stats-grid">
+            <div class="stat-card">
+              <dt>Usable storage</dt>
+              <dd>40 TB</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>DDR4 RAM</dt>
+              <dd>32 GB</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Cores / Threads</dt>
+              <dd>4 / 4</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Hardware specifications -->
+      <section class="page-section" aria-labelledby="hardware-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Under the hood</p>
+
+            <h2 id="hardware-heading">Hardware specifications</h2>
+
+            <p>
+              Nothing particularly impressive by today's standards, but more
+              than enough for what I need Destiny to do.
+            </p>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="spec-table">
+              <caption>
+                Destiny's current hardware and configuration
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Specification</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <th scope="row">System</th>
+                  <td>Off-the-shelf HP desktop</td>
+                </tr>
+                <tr>
+                  <th scope="row">Processor</th>
+                  <td>AMD Ryzen 3 3200G</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cores / Threads</th>
+                  <td>4 / 4</td>
+                </tr>
+                <tr>
+                  <th scope="row">Graphics</th>
+                  <td>Integrated Radeon Vega 8</td>
+                </tr>
+                <tr>
+                  <th scope="row">Memory</th>
+                  <td>32 GB DDR4 (upgraded from 16 GB)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cache drive</th>
+                  <td>1 TB Western Digital hybrid drive</td>
+                </tr>
+                <tr>
+                  <th scope="row">Storage enclosure</th>
+                  <td>TerraMaster D4-300</td>
+                </tr>
+                <tr>
+                  <th scope="row">Enclosure interface</th>
+                  <td>USB 3.1 Gen 1 Type-C</td>
+                </tr>
+                <tr>
+                  <th scope="row">Data drives</th>
+                  <td>4 &times; 10 TB HDD</td>
+                </tr>
+                <tr>
+                  <th scope="row">Parity drive</th>
+                  <td>14 TB external HDD</td>
+                </tr>
+                <tr>
+                  <th scope="row">Usable array capacity</th>
+                  <td>40 TB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Total raw array capacity</th>
+                  <td>54 TB</td>
+                </tr>
+                <tr>
+                  <th scope="row">UPS</th>
+                  <td>CyberPower CP1500PFCLCDa</td>
+                </tr>
+                <tr>
+                  <th scope="row">Operating system</th>
+                  <td>Unraid 7.4.1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Operating system -->
+      <section class="page-section" aria-labelledby="os-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">The operating system</p>
+            <h2 id="os-heading">Why Unraid?</h2>
+          </div>
+
+          <div class="content-split">
+            <div class="prose">
+              <p>
+                When I first started using Unraid in 2017, its biggest selling
+                point for me was simplicity. I could manage my storage, install
+                Docker containers through Community Applications, and administer
+                practically everything through a web interface.
+              </p>
+
+              <p>
+                As my homelab grew, I came to appreciate Unraid's approach to
+                storage even more. Unlike traditional RAID configurations,
+                Unraid allows me to combine drives of different capacities and
+                expand my array as needed, provided my parity drive is large
+                enough.
+              </p>
+
+              <p>
+                My current storage configuration is a good example of that
+                flexibility. The original 14 TB external hard drive that once
+                held everything now provides parity protection for four 10 TB
+                data drives.
+              </p>
+
+              <p>
+                Plex, Radarr, and Sonarr have been running on Destiny since the
+                beginning. The rest of my application stack has evolved
+                considerably over the years, with Immich being one of my more
+                recent additions in 2026.
+              </p>
+
+              <p>
+                While I've grown to prefer managing Docker containers through
+                Docker Compose on a traditional Linux server, Unraid still makes
+                perfect sense for Destiny. It does exactly what I need it to do,
+                and these days, I have very little reason to mess with it.
+              </p>
+
+              <p>
+                Of course, having very little reason to mess with something has
+                never really stopped me before.
+              </p>
+
+              <a href="https://unraid.net/" class="card-link">
+                Learn more about Unraid
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <figure class="media-figure">
+              <img
+                src="assets/images/screenshots/destiny/unraid_dash.png"
+                alt="Unraid's user dashboard. "
+              />
+
+              <figcaption>
+                Destiny's Unraid dashboard, providing an overview of system
+                resources, storage, and running services.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Storage and backup strategy -->
+      <section class="page-section" aria-labelledby="storage-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Data protection</p>
+
+            <h2 id="storage-heading">More than a media server</h2>
+          </div>
+
+          <div class="content-split">
+            <div class="prose">
+              <p>
+                While media is Destiny's primary responsibility, it also serves
+                as the central storage hub for my homelab.
+              </p>
+
+              <p>
+                I use Syncthing to synchronize files between Destiny, Daedalus,
+                and occasionally my Mac. Destiny also provides a network
+                destination for my Mac's Time Machine backups.
+              </p>
+
+              <p>
+                For off-site backups, I use Backrest, a web-based interface for
+                Restic, to back up data to Backblaze B2 cloud storage.
+              </p>
+
+              <p>
+                As much as I appreciate Unraid's parity protection, parity isn't
+                a backup. Having a separate off-site backup gives me another
+                layer of protection should something happen to my local storage.
+              </p>
+            </div>
+
+            <figure class="media-figure">
+              <img
+                src="assets/images/diagrams/destiny-storage.svg"
+                alt="Destiny's storage topology showing a 1 TB internal
+             cache drive, four 10 TB data drives connected through
+             a TerraMaster D4-300 enclosure, and a separate
+             14 TB external parity drive."
+                width="720"
+                height="540"
+                loading="lazy"
+              />
+
+              <figcaption>
+                Destiny's storage topology. Four 10 TB data drives provide 40 TB
+                of usable array capacity, with a separate 14 TB parity drive and
+                a 1 TB internal cache drive.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Applications and services -->
+      <section class="page-section" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">What's running</p>
+
+            <h2 id="services-heading">Applications and services</h2>
+
+            <p>
+              Destiny's application stack is primarily focused on media,
+              storage, and backups. Here's a look at what's currently running.
+            </p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card">
+              <h3>Media streaming</h3>
+
+              <ul class="tag-list">
+                <li>Plex</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Media management</h3>
+
+              <ul class="tag-list">
+                <li>Radarr</li>
+                <li>Sonarr</li>
+                <li>Prowlarr</li>
+                <li>Seerr</li>
+                <li>tinyMediaManager</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Downloads &amp; connectivity</h3>
+
+              <ul class="tag-list">
+                <li>qBittorrent</li>
+                <li>SABnzbd</li>
+                <li>Gluetun</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Photo management</h3>
+
+              <ul class="tag-list">
+                <li>Immich</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Synchronization &amp; backups</h3>
+
+              <ul class="tag-list">
+                <li>Syncthing</li>
+                <li>Backrest</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="section-actions">
+            <a href="containers.html" class="button button-primary">
+              Explore all applications
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore the other server -->
+      <section class="page-section" aria-labelledby="next-server-heading">
+        <div class="container">
+          <div class="callout">
+            <p class="eyebrow">The other half of the homelab</p>
+
+            <h2 id="next-server-heading">Meet Daedalus</h2>
+
+            <p>
+              If Destiny is the server I try to leave alone, Daedalus is the
+              server I can't seem to leave alone.
+            </p>
+
+            <a href="daedalus.html" class="button button-secondary">
+              Meet Daedalus
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Site footer -->
     <footer class="site-footer">

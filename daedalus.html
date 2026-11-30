@@ -75,52 +75,552 @@
     </header>
 
     <!-- Main page content -->
-    <main id="main-content" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1">
+      <!-- Server introduction -->
+      <section class="hero server-hero" aria-labelledby="server-heading">
+        <div class="container">
+          <div class="hero-content">
+            <img
+              src="assets/icons/server.svg"
+              alt=""
+              width="48"
+              height="48"
+              class="profile-icon"
+            />
 
-    <!-- Site footer -->
-    <footer class="site-footer">
-      <div class="container footer-content">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <a href="index.html" class="site-brand">
-              <img
-                src="assets/images/logos/beyond-localhost.svg"
-                alt=""
-                class="site-logo"
-                width="28"
-                height="28"
-              />
-              <span class="site-name"> Beyond <span>Localhost</span> </span>
-            </a>
+            <p class="eyebrow">
+              Rocky Linux &middot; Docker &middot; Experimentation
+            </p>
 
-            <p>A homelab, a hobby, and a place to learn.</p>
+            <h1 id="server-heading">Meet Daedalus</h1>
+
+            <p>
+              Sometimes things just fall into place. Daedalus is a perfect
+              example of that.
+            </p>
+
+            <p>
+              I'd been wanting a second server for a while. I'd talked about it,
+              thought about what hardware I wanted, and had started saving money
+              to build one. Then, in March 2026, a friend texted me that her
+              brother was selling his old gaming PC. After a little negotiation,
+              we settled on a price, and within a day, I had my second server.
+            </p>
+
+            <p>
+              Keeping with my Stargate naming convention, I named it after the
+              Daedalus from
+              <cite>Stargate Atlantis</cite>, Earth's flagship and one of its
+              most powerful battleships. Considering this was by far the most
+              powerful server I'd ever owned, it seemed appropriate.
+            </p>
+
+            <p>
+              As much as I love
+              <a href="destiny.html">Destiny</a>, I'd become increasingly
+              frustrated with its hardware limitations. Running Docker Compose
+              on Unraid was more complicated than it needed to be, and Destiny's
+              aging hardware left me with very few worthwhile upgrade options.
+              Rather than continuing to put money into an older system, I wanted
+              something that would give me room to grow.
+            </p>
+
+            <p>
+              Rocky Linux was my first choice for an operating system because of
+              its close relationship with Red Hat Enterprise Linux, which I'm
+              studying at GateWay Community College. Having a server at home
+              running a similar operating system gives me an opportunity to
+              apply what I'm learning outside the classroom.
+            </p>
+
+            <p>
+              Daedalus has become my playground for just about everything. It's
+              where I experiment with new applications, learn about networking,
+              manage Docker containers, and occasionally break something that
+              was working perfectly fine five minutes earlier.
+            </p>
+
+            <p>
+              Of everything I've done with my homelab, I'm particularly proud of
+              Daedalus. It's taught me more about Linux, server administration,
+              troubleshooting, and Docker than I could have imagined when I
+              first brought it home.
+            </p>
+
+            <p class="hero-closing">And there's still so much more to learn.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daedalus at a glance -->
+      <section class="profile-stats" aria-label="Daedalus at a glance">
+        <div class="container">
+          <dl class="stats-grid">
+            <div class="stat-card">
+              <dt>Cores / Threads</dt>
+              <dd>12 / 24</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>DDR4 RAM</dt>
+              <dd>32 GB</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Dedicated VRAM</dt>
+              <dd>8 GB</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Hardware specifications -->
+      <section class="page-section" aria-labelledby="hardware-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Under the hood</p>
+
+            <h2 id="hardware-heading">Hardware specifications</h2>
+
+            <p>
+              A former gaming PC turned Linux server. It gives me considerably
+              more room to experiment than Destiny ever could.
+            </p>
           </div>
 
-          <nav class="footer-nav" aria-label="Footer navigation">
-            <ul>
-              <li>
-                <a href="https://github.com/james-franchino/beyond-localhost">
-                  <img
-                    src="assets/icons/github.svg"
-                    alt=""
-                    width="18"
-                    height="18"
-                  />
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href="about.html">About me</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
+          <div class="table-wrapper">
+            <table class="spec-table">
+              <caption>
+                Daedalus's current hardware and configuration
+              </caption>
 
-        <div class="footer-bottom">
-          <p>&copy; 2026 James Franchino</p>
-          <p>Built from scratch with HTML, CSS &amp; JavaScript.</p>
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Specification</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <th scope="row">System</th>
+                  <td>Repurposed gaming PC</td>
+                </tr>
+                <tr>
+                  <th scope="row">Motherboard</th>
+                  <td>ASRock B550M-C</td>
+                </tr>
+                <tr>
+                  <th scope="row">Processor</th>
+                  <td>AMD Ryzen 9 5900X</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cores / Threads</th>
+                  <td>12 / 24</td>
+                </tr>
+                <tr>
+                  <th scope="row">Memory</th>
+                  <td>32 GB DDR4 (2 &times; 16 GB)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Memory speed</th>
+                  <td>2667 MT/s</td>
+                </tr>
+                <tr>
+                  <th scope="row">Graphics</th>
+                  <td>NVIDIA GeForce RTX 4060 Ti</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dedicated VRAM</th>
+                  <td>8 GB GDDR6</td>
+                </tr>
+                <tr>
+                  <th scope="row">System drive</th>
+                  <td>500 GB NVMe SSD</td>
+                </tr>
+                <tr>
+                  <th scope="row">Data drive</th>
+                  <td>2 TB external drive</td>
+                </tr>
+                <tr>
+                  <th scope="row">Data mount point</th>
+                  <td><code>/data</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Filesystem</th>
+                  <td>XFS</td>
+                </tr>
+                <tr>
+                  <th scope="row">Operating system</th>
+                  <td>Rocky Linux 10.3 (Red Quartz)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Shell</th>
+                  <td>Zsh</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </footer>
+      </section>
+
+      <!-- Operating system -->
+      <section class="page-section" aria-labelledby="os-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">The operating system</p>
+            <h2 id="os-heading">Why Rocky Linux?</h2>
+          </div>
+
+          <div class="content-split">
+            <div class="prose">
+              <p>
+                One of my goals when I got Daedalus was to move away from
+                relying on a graphical interface for everything. I wanted to
+                become more comfortable administering a traditional Linux
+                server, and Rocky Linux was a natural choice.
+              </p>
+
+              <p>
+                Rocky Linux is an enterprise Linux distribution designed to be
+                compatible with Red Hat Enterprise Linux (RHEL). Since I'm
+                studying Red Hat Linux as part of my Information Technology
+                degree at GateWay Community College, it gives me an environment
+                where I can practice many of the same concepts I'm learning in
+                class.
+              </p>
+
+              <p>
+                Managing Daedalus has given me a much greater appreciation for
+                what happens behind the scenes. Working with permissions,
+                managing services, reading system logs, configuring storage, and
+                troubleshooting problems are all things I've become considerably
+                more comfortable doing.
+              </p>
+
+              <p>
+                There's something particularly satisfying about encountering a
+                problem, working through the logs, figuring out what went wrong,
+                and fixing it yourself.
+              </p>
+
+              <p>
+                Of course, sometimes the most frustrating part is discovering
+                that the person responsible for the problem was you.
+              </p>
+
+              <a href="https://rockylinux.org/" class="card-link">
+                Learn more about Rocky Linux
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <figure class="media-figure">
+              <img
+                src="assets/images/screenshots/daedalus/fastfetch.png"
+                alt="Fastfetch running in Daedalus's terminal,
+                         displaying the Rocky Linux logo and
+                         system hardware information."
+                loading="lazy"
+              />
+
+              <figcaption>
+                A look at Daedalus through Fastfetch, a command-line system
+                information utility.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Docker Compose -->
+      <section class="page-section" aria-labelledby="docker-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Container management</p>
+
+            <h2 id="docker-heading">Taking control with Docker Compose</h2>
+          </div>
+
+          <div class="content-split">
+            <div class="prose">
+              <p>
+                One of the biggest differences between Destiny and Daedalus is
+                how I manage my Docker containers.
+              </p>
+
+              <p>
+                Unraid's Community Applications makes installing containers
+                incredibly easy. It's a great way to get started with
+                self-hosting, and it's exactly what I wanted when I first
+                started my homelab. However, you're largely working within the
+                configuration templates provided by their developers.
+              </p>
+
+              <p>
+                Docker Compose gives me much more control over how my
+                applications are deployed. I can define networks, storage
+                volumes, environment variables, dependencies, resource limits,
+                and other configuration options in a YAML file.
+              </p>
+
+              <p>
+                It also means I have a written definition of how an application
+                is configured, making it easier to maintain, modify, back up,
+                and redeploy.
+              </p>
+
+              <p>
+                There's certainly a steeper learning curve, but that's part of
+                what I enjoy about it. Rather than simply installing an
+                application, I get to understand how its individual components
+                work together.
+              </p>
+
+              <p>
+                I still use a graphical interface in the form of Portainer to
+                help manage my Docker environment, but Docker Compose is at the
+                heart of how I deploy my applications on Daedalus.
+              </p>
+
+              <a href="https://docs.docker.com/compose/" class="card-link">
+                Learn more about Docker Compose
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <figure class="media-figure">
+              <img
+                src="assets/images/screenshots/daedalus/portainer-stacks.png"
+                alt="Portainer's stacks interface showing
+                         Daedalus's organized Docker Compose
+                         application deployments."
+                loading="lazy"
+              />
+
+              <figcaption>
+                Portainer provides a convenient interface for managing my Docker
+                Compose stacks.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experimentation and virtualization -->
+      <section class="page-section" aria-labelledby="experiments-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">The playground</p>
+
+            <h2 id="experiments-heading">A place to experiment</h2>
+          </div>
+
+          <div class="content-split">
+            <div class="prose">
+              <p>
+                When I was originally planning a second server, one of the
+                things I was most interested in was virtualization. I liked the
+                idea of having a powerful enough machine to run virtual machines
+                with dedicated graphics hardware, essentially giving me access
+                to alternate desktop environments.
+              </p>
+
+              <p>
+                More recently, I've experimented with running artificial
+                intelligence models locally using Ollama and Open WebUI, taking
+                advantage of Daedalus's NVIDIA GPU.
+              </p>
+
+              <p>
+                While the technology is fascinating, I'll admit that I haven't
+                found much practical use for local AI in my everyday life. I may
+                eventually go back to dedicating the GPU to virtual machines
+                instead.
+              </p>
+
+              <p>
+                That's one of the things I enjoy most about having a homelab.
+                Not everything I try needs to become a permanent part of my
+                infrastructure. Sometimes the experience of learning how
+                something works is enough to make it worthwhile.
+              </p>
+            </div>
+
+            <figure class="media-figure">
+              <img
+                src="assets/images/screenshots/daedalus/open-webui.png"
+                alt="Open WebUI running on Daedalus,
+                         providing a browser-based interface
+                         for locally hosted AI models."
+                loading="lazy"
+              />
+
+              <figcaption>
+                Experimenting with locally hosted AI models using Ollama and
+                Open WebUI.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Applications and services -->
+      <section class="page-section" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">What's running</p>
+
+            <h2 id="services-heading">Applications and services</h2>
+
+            <p>
+              From network infrastructure to document management, Daedalus is
+              home to a little bit of everything. Some of these applications are
+              essential to my homelab, while others are simply things I wanted
+              to try.
+            </p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card">
+              <h3>Networking</h3>
+
+              <ul class="tag-list">
+                <li>AdGuard Home</li>
+                <li>Nginx Proxy Manager</li>
+                <li>TSDProxy</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Monitoring &amp; logging</h3>
+
+              <ul class="tag-list">
+                <li>Prometheus</li>
+                <li>Grafana</li>
+                <li>Node Exporter</li>
+                <li>NUT Exporter</li>
+                <li>Uptime Kuma</li>
+                <li>Dozzle</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Document management</h3>
+
+              <ul class="tag-list">
+                <li>Paperless-ngx</li>
+                <li>Message broker</li>
+                <li>PostgreSQL</li>
+                <li>Stirling PDF</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Development &amp; administration</h3>
+
+              <ul class="tag-list">
+                <li>code-server</li>
+                <li>Portainer EE</li>
+                <li>File Browser</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Synchronization &amp; backups</h3>
+
+              <ul class="tag-list">
+                <li>Syncthing</li>
+                <li>Backrest</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <h3>Local AI</h3>
+
+              <ul class="tag-list">
+                <li>Ollama</li>
+                <li>Open WebUI</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="section-actions">
+            <a href="containers.html" class="button button-primary">
+              Explore all applications
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore the other server -->
+      <section class="page-section" aria-labelledby="next-server-heading">
+        <div class="container">
+          <div class="callout">
+            <p class="eyebrow">Where it all began</p>
+
+            <h2 id="next-server-heading">Meet Destiny</h2>
+
+            <p>
+              Daedalus may be my most powerful server, but none of this would
+              have happened without an inexpensive HP desktop and a single
+              external hard drive.
+            </p>
+
+            <a href="destiny.html" class="button button-secondary">
+              Meet Destiny
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site footer -->
+      <footer class="site-footer">
+        <div class="container footer-content">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a href="index.html" class="site-brand">
+                <img
+                  src="assets/images/logos/beyond-localhost.svg"
+                  alt=""
+                  class="site-logo"
+                  width="28"
+                  height="28"
+                />
+                <span class="site-name"> Beyond <span>Localhost</span> </span>
+              </a>
+
+              <p>A homelab, a hobby, and a place to learn.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer navigation">
+              <ul>
+                <li>
+                  <a href="https://github.com/james-franchino/beyond-localhost">
+                    <img
+                      src="assets/icons/github.svg"
+                      alt=""
+                      width="18"
+                      height="18"
+                    />
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href="about.html">About me</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="footer-bottom">
+            <p>&copy; 2026 James Franchino</p>
+            <p>Built from scratch with HTML, CSS &amp; JavaScript.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
   </body>
 </html>

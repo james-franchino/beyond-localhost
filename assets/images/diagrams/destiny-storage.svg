@@ -1,0 +1,277 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 720 540"
+     role="img"
+     aria-labelledby="diagram-title diagram-description">
+
+    <title id="diagram-title">Destiny Storage Topology</title>
+
+    <desc id="diagram-description">
+        Destiny runs Unraid with a 1 TB internal cache drive,
+        four 10 TB data drives in a TerraMaster D4-300 USB
+        enclosure, and a separate 14 TB external parity drive.
+    </desc>
+
+    <!-- Diagram styles -->
+    <style>
+        text {
+        font-family: Inter, Arial, sans-serif;
+        }
+
+        .panel {
+        fill: #111827;
+        stroke: #334155;
+        }
+
+        .heading {
+        fill: #f1f5f9;
+        font-size: 18px;
+        font-weight: 700;
+        }
+
+        .secondary {
+        fill: #94a3b8;
+        font-size: 12px;
+        }
+
+        .accent {
+        fill: #38bdf8;
+        }
+
+        .parity {
+        fill: #f59e0b;
+        }
+
+        .connection {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 2;
+        }
+
+        .drive {
+        fill: #1e293b;
+        stroke: #38bdf8;
+        }
+
+        .parity-drive {
+        fill: #1e293b;
+        stroke: #f59e0b;
+        }
+
+        .capacity {
+        fill: #f1f5f9;
+        font-size: 18px;
+        font-weight: 700;
+        }
+    </style>
+
+    <!-- Background -->
+    <rect width="720" height="540"
+          rx="12" fill="#0b1120"/>
+
+    <!-- Diagram heading -->
+    <text x="360" y="35"
+          class="accent"
+          font-size="13"
+          letter-spacing="2"
+          text-anchor="middle">
+        DESTINY / STORAGE TOPOLOGY
+    </text>
+
+    <!-- Host system -->
+    <rect x="220" y="58"
+          width="280" height="104"
+          rx="10" class="panel"/>
+
+    <!-- Server icon -->
+    <rect x="240" y="77"
+          width="40" height="65"
+          rx="5"
+          fill="#1e293b"
+          stroke="#38bdf8"
+          stroke-width="1.5"/>
+
+    <path d="M248 88 H272
+             M248 96 H272
+             M248 104 H272"
+          stroke="#94a3b8"
+          stroke-width="2"/>
+
+    <circle cx="260" cy="131"
+            r="3" class="accent"/>
+
+    <text x="298" y="87" class="heading">
+        Destiny
+    </text>
+
+    <text x="298" y="109" class="secondary">
+        HP desktop · Unraid 7.4.1
+    </text>
+
+    <text x="298" y="132"
+          class="accent" font-size="12">
+        1 TB internal cache drive
+    </text>
+
+    <!-- Storage connections -->
+    <path d="M360 162 V200 H235 V244
+             M360 200 H592 V244"
+          class="connection"/>
+
+    <text x="235" y="230"
+          class="secondary"
+          text-anchor="middle">
+        USB 3.1 Gen 1
+    </text>
+
+    <text x="592" y="230"
+          class="secondary"
+          text-anchor="middle">
+        USB
+    </text>
+
+    <!-- TerraMaster enclosure -->
+    <rect x="24" y="246"
+          width="422" height="202"
+          rx="10" class="panel"/>
+
+    <text x="235" y="275"
+          class="heading"
+          text-anchor="middle">
+        TerraMaster D4-300
+    </text>
+
+    <text x="235" y="294"
+          class="secondary"
+          text-anchor="middle">
+        Four-bay external enclosure
+    </text>
+
+    <!-- Data drive 1 -->
+    <g transform="translate(42 313)">
+        <rect width="80" height="92"
+              rx="6" class="drive"/>
+
+        <circle cx="40" cy="13"
+                r="3" class="accent"/>
+
+        <text x="40" y="43"
+              class="capacity"
+              text-anchor="middle">10 TB</text>
+
+        <text x="40" y="67"
+              class="secondary"
+              text-anchor="middle">Disk 1</text>
+    </g>
+
+    <!-- Data drive 2 -->
+    <g transform="translate(144 313)">
+        <rect width="80" height="92"
+              rx="6" class="drive"/>
+
+        <circle cx="40" cy="13"
+                r="3" class="accent"/>
+
+        <text x="40" y="43"
+              class="capacity"
+              text-anchor="middle">10 TB</text>
+
+        <text x="40" y="67"
+              class="secondary"
+              text-anchor="middle">Disk 2</text>
+    </g>
+
+    <!-- Data drive 3 -->
+    <g transform="translate(246 313)">
+        <rect width="80" height="92"
+              rx="6" class="drive"/>
+
+        <circle cx="40" cy="13"
+                r="3" class="accent"/>
+
+        <text x="40" y="43"
+              class="capacity"
+              text-anchor="middle">10 TB</text>
+
+        <text x="40" y="67"
+              class="secondary"
+              text-anchor="middle">Disk 3</text>
+    </g>
+
+    <!-- Data drive 4 -->
+    <g transform="translate(348 313)">
+        <rect width="80" height="92"
+              rx="6" class="drive"/>
+
+        <circle cx="40" cy="13"
+                r="3" class="accent"/>
+
+        <text x="40" y="43"
+              class="capacity"
+              text-anchor="middle">10 TB</text>
+
+        <text x="40" y="67"
+              class="secondary"
+              text-anchor="middle">Disk 4</text>
+    </g>
+
+    <text x="235" y="431"
+          class="accent"
+          font-size="14"
+          text-anchor="middle">
+        40 TB data array
+    </text>
+
+    <!-- External parity drive -->
+    <rect x="488" y="246"
+          width="208" height="202"
+          rx="10" class="panel"/>
+
+    <text x="592" y="275"
+          class="heading"
+          text-anchor="middle">
+        External HDD
+    </text>
+
+    <text x="592" y="294"
+          class="secondary"
+          text-anchor="middle">
+        Original storage drive
+    </text>
+
+    <g transform="translate(548 313)">
+        <rect width="88" height="92"
+              rx="6" class="parity-drive"/>
+
+        <circle cx="44" cy="13"
+                r="3" class="parity"/>
+
+        <text x="44" y="43"
+              class="capacity"
+              text-anchor="middle">14 TB</text>
+
+        <text x="44" y="67"
+              class="secondary"
+              text-anchor="middle">Parity</text>
+    </g>
+
+    <text x="592" y="431"
+          class="parity"
+          font-size="14"
+          text-anchor="middle">
+        Parity protection
+    </text>
+
+    <!-- Storage summary -->
+    <rect x="24" y="474"
+          width="672" height="44"
+          rx="7" class="panel"/>
+
+    <text x="360" y="501"
+          fill="#f1f5f9"
+          font-size="15"
+          text-anchor="middle">
+        40 TB usable · 14 TB parity · 1 TB cache
+    </text>
+
+</svg>
