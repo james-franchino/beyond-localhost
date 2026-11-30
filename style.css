@@ -408,8 +408,301 @@ small {
 }
 
 /* ========================================
+   08. Reusable Components
+   ======================================== */
+
+/* Eyebrow text */
+
+.eyebrow {
+  margin-bottom: var(--space-md);
+  color: var(--color-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.button-primary {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+.button-primary:hover {
+  background-color: var(--color-accent-hover);
+  color: var(--color-background);
+}
+
+.button-secondary {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.button-secondary:hover {
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Statistics cards */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.stat-card dt {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.stat-card dd {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Content sections */
+
+.page-section {
+  padding-block: var(--space-3xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.section-heading {
+  max-width: 800px;
+  margin-bottom: var(--space-xl);
+}
+
+.section-heading > p:not(.eyebrow) {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.section-heading > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Card links */
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  align-self: flex-start;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   09. Page-Specific Styles
+   ======================================== */
+
+/* Homepage — Hero */
+
+.hero {
+  padding-block: var(--space-3xl);
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero h1 {
+  margin-bottom: var(--space-lg);
+  letter-spacing: -0.035em;
+}
+
+.hero-content > p:not(.eyebrow) {
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.hero-content > .hero-closing {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+/* Homepage — Statistics */
+
+.homelab-stats {
+  padding-bottom: var(--space-3xl);
+}
+
+/* Homepage — Server cards */
+
+.server-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.server-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.server-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-lg);
+}
+
+.server-image-placeholder,
+.server-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-surface-elevated);
+}
+
+.server-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 1.25rem;
+}
+
+.server-image {
+  object-fit: cover;
+}
+
+.server-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-xl);
+}
+
+.server-card h3 {
+  font-size: 1.75rem;
+}
+
+.server-card .eyebrow {
+  margin-bottom: var(--space-sm);
+}
+
+.server-description {
+  color: var(--color-text-secondary);
+}
+
+.server-specs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: auto 0 var(--space-lg);
+  padding: var(--space-lg) 0 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+/* Homepage — Exploration cards */
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition);
+}
+
+.explore-card:hover,
+.explore-card:focus-within {
+  border-color: var(--color-accent);
+}
+
+.explore-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--space-lg);
+}
+
+.explore-card p {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+
+.explore-card .card-link {
+  margin-top: auto;
+}
+
+/* ========================================
    10. Responsive Design
    ======================================== */
+
+@media (max-width: 1024px) {
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 768px) {
   .container {
@@ -431,6 +724,53 @@ small {
 
   .header-top .github-link {
     display: none;
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid,
+    .explore-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-actions .button {
+      width: 100%;
+    }
+  }
+
+  /* Homepage — Responsive sections */
+
+  .page-section {
+    padding-block: var(--space-xl);
+  }
+
+  .homelab-stats {
+    padding-bottom: var(--space-xl);
+  }
+
+  .stats-grid {
+    gap: var(--space-sm);
+  }
+
+  .stat-card {
+    padding: var(--space-md);
+  }
+
+  .server-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .server-card-content {
+    padding: var(--space-lg);
+  }
+
+  /* Homepage */
+
+  .hero {
+    padding-block: var(--space-xl);
+  }
+
+  .hero-content > p:not(.eyebrow) {
+    font-size: 1rem;
   }
 
   /* Only collapse navigation when JavaScript is available */

@@ -75,7 +75,273 @@
     </header>
 
     <!-- Main page content -->
-    <main id="main-content" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1">
+      <!-- Homepage hero and introduction -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-content">
+            <p class="eyebrow">
+              Linux &middot; Self-hosting &middot; Homelabbing
+            </p>
+
+            <h1 id="hero-heading">
+              Welcome to my little corner of the internet.
+            </h1>
+
+            <p>
+              I'm a technology enthusiast with two servers, more Docker
+              containers than I need, and an ever-growing list of things I want
+              to try.
+            </p>
+
+            <p>
+              Beyond Localhost is the place for me to share my homelab, the
+              applications I run, the technology behind it all, and some of what
+              I've learned along the way.
+            </p>
+
+            <p>
+              I'm not running a data center, and I don't have everything figured
+              out. I'm just someone who genuinely enjoys tinkering with
+              technology, solving problems (some that I created myself), and
+              finding increasingly elaborate solutions to relatively simple
+              problems.
+            </p>
+
+            <p class="hero-closing">And that's half the fun.</p>
+
+            <div class="hero-actions">
+              <a href="#servers" class="button button-primary">
+                Explore my homelab
+              </a>
+
+              <a href="about.html" class="button button-secondary">
+                About me
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Homelab at a glance -->
+      <section class="homelab-stats" aria-label="Homelab at a glance">
+        <div class="container">
+          <dl class="stats-grid">
+            <div class="stat-card">
+              <dt>Physical servers</dt>
+              <dd>2</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Unraid storage array</dt>
+              <dd>40 TB</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Combined RAM</dt>
+              <dd>64 GB</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Introduction to my servers -->
+      <section
+        id="servers"
+        class="page-section"
+        aria-labelledby="servers-heading"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">The hardware</p>
+
+            <h2 id="servers-heading">Meet my servers</h2>
+
+            <p>
+              My homelab revolves around two physical servers. They have very
+              different jobs, but between the two of them, they keep most of my
+              self-hosted applications running.
+            </p>
+          </div>
+
+          <div class="server-grid">
+            <!-- Destiny -->
+            <article class="server-card">
+              <img
+                src="assets/icons/server.svg"
+                alt=""
+                width="40"
+                height="40"
+                class="server-icon"
+              />
+              <div class="server-icon"></div>
+
+              <div class="server-card-content">
+                <p class="eyebrow">Unraid</p>
+
+                <h3>Destiny</h3>
+
+                <p class="server-description">
+                  My storage and media server, and home to a rather substantial
+                  collection of hard drives.
+                </p>
+
+                <ul class="server-specs">
+                  <li>AMD Ryzen 3 3200G</li>
+                  <li>32 GB DDR4 RAM</li>
+                  <li>40 TB storage array</li>
+                </ul>
+
+                <a href="destiny.html" class="card-link">
+                  Meet Destiny <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Daedalus -->
+            <article class="server-card">
+              <img
+                src="assets/icons/server.svg"
+                alt=""
+                width="40"
+                height="40"
+                class="server-icon"
+              />
+              <div class="server-icon"></div>
+
+              <div class="server-card-content">
+                <p class="eyebrow">Rocky Linux</p>
+
+                <h3>Daedalus</h3>
+
+                <p class="server-description">
+                  My Linux server, Docker playground, and the machine that gets
+                  subjected to most of my experiments.
+                </p>
+
+                <ul class="server-specs">
+                  <li>AMD Ryzen 9 5900X</li>
+                  <li>32 GB DDR4 RAM</li>
+                  <li>NVIDIA GeForce RTX 4060 Ti</li>
+                </ul>
+
+                <a href="daedalus.html" class="card-link">
+                  Meet Daedalus <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore other areas of the homelab -->
+      <section class="page-section" aria-labelledby="explore-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Beyond the hardware</p>
+
+            <h2 id="explore-heading">Explore the homelab</h2>
+
+            <p>
+              The hardware is only part of the story. Most of the fun happens in
+              the software running on it.
+            </p>
+          </div>
+
+          <div class="explore-grid">
+            <!-- Applications -->
+            <article class="explore-card">
+              <img
+                src="assets/icons/container.svg"
+                alt=""
+                width="32"
+                height="32"
+                class="explore-icon"
+              />
+
+              <h3>Applications</h3>
+
+              <p>
+                A look at the applications I self-host, what they do, and why I
+                use them.
+              </p>
+
+              <a href="containers.html" class="card-link">
+                Explore applications
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <!-- Networking -->
+            <article class="explore-card">
+              <img
+                src="assets/icons/network.svg"
+                alt=""
+                width="32"
+                height="32"
+                class="explore-icon"
+              />
+
+              <h3>Networking</h3>
+
+              <p>
+                How everything connects, from my local network to remote access.
+              </p>
+
+              <a href="network.html" class="card-link">
+                Explore networking
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <!-- Monitoring -->
+            <article class="explore-card">
+              <img
+                src="assets/icons/activity.svg"
+                alt=""
+                width="32"
+                height="32"
+                class="explore-icon"
+              />
+
+              <h3>Monitoring</h3>
+
+              <p>
+                Because apparently knowing that my servers are running isn't
+                enough.
+              </p>
+
+              <a href="monitoring.html" class="card-link">
+                Explore monitoring
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <!-- Gallery -->
+            <article class="explore-card">
+              <img
+                src="assets/icons/images.svg"
+                alt=""
+                width="32"
+                height="32"
+                class="explore-icon"
+              />
+
+              <h3>Gallery</h3>
+
+              <p>
+                Screenshots, dashboards, hardware, and a look behind the scenes.
+              </p>
+
+              <a href="gallery.html" class="card-link">
+                View gallery
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Site footer -->
     <footer class="site-footer">
