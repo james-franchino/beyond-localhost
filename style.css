@@ -890,24 +890,244 @@ small {
   margin-top: auto;
 }
 
+/* Application catalog */
+
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.application-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition);
+}
+
+.application-card:hover,
+.application-card:focus-within {
+  border-color: var(--color-accent);
+}
+
+/* Application search and filters */
+
+.catalog-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr auto;
+  align-items: end;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.filter-field label {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.filter-field input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  border-color: var(--color-accent);
+}
+
+.filter-field select {
+  cursor: pointer;
+}
+
+.filter-actions .button {
+  width: 100%;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.catalog-summary {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+}
+
+.catalog-summary p {
+  margin: 0;
+}
+
+.catalog-empty {
+  padding: var(--space-3xl) var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.catalog-empty p {
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Preserve hidden states when components use flex or grid */
+
+[hidden] {
+  display: none !important;
+}
+
+.application-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.application-header > div {
+  min-width: 0;
+}
+
+.application-logo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.application-header h3 {
+  margin-bottom: var(--space-xs);
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.application-category {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.application-description {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.application-use {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.application-use h4 {
+  margin-bottom: var(--space-sm);
+  font-size: 0.875rem;
+}
+
+.application-use p {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.application-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-top: auto;
+  padding-top: var(--space-md);
+}
+
+.server-tags li {
+  color: var(--color-accent);
+}
+
 /* ========================================
    10. Responsive Design
    ======================================== */
 
+/* Tablet and smaller desktop layouts */
+
 @media (max-width: 1024px) {
+  /* Homepage — Exploration cards */
+
   .explore-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Server profiles — Service cards */
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Application catalog */
+
+  .application-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+  }
+
+  .filter-actions {
+    grid-column: 1 / -1;
+  }
+
+  .filter-actions .button {
+    width: auto;
+  }
 }
 
-.service-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
+/* Tablet and mobile layouts */
 
 @media (max-width: 768px) {
+  /* Shared layout */
+
   .container {
     padding-inline: var(--space-md);
   }
+
+  .page-section {
+    padding-block: var(--space-xl);
+  }
+
+  /* Header and branding */
 
   .header-content {
     padding-block: var(--space-md);
@@ -926,84 +1146,7 @@ small {
     display: none;
   }
 
-  /* Server profiles */
-
-  .profile-stats {
-    padding-bottom: var(--space-xl);
-  }
-
-  .content-split {
-    grid-template-columns: 1fr;
-    gap: var(--space-xl);
-  }
-
-  .spec-table th,
-  .spec-table td {
-    padding: var(--space-sm) var(--space-md);
-  }
-
-  .spec-table {
-    font-size: 0.875rem;
-  }
-
-  .callout {
-    padding: var(--space-lg);
-  }
-
-  @media (max-width: 480px) {
-    .stats-grid,
-    .explore-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-actions .button {
-      width: 100%;
-    }
-  }
-
-  .service-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section-actions .button {
-    width: 100%;
-  }
-
-  /* Homepage — Responsive sections */
-
-  .page-section {
-    padding-block: var(--space-xl);
-  }
-
-  .homelab-stats {
-    padding-bottom: var(--space-xl);
-  }
-
-  .stats-grid {
-    gap: var(--space-sm);
-  }
-
-  .stat-card {
-    padding: var(--space-md);
-  }
-
-  .server-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .server-card-content {
-    padding: var(--space-lg);
-  }
-
-  /* Homepage */
-
-  .hero {
-    padding-block: var(--space-xl);
-  }
-
-  .hero-content > p:not(.eyebrow) {
-    font-size: 1rem;
-  }
+  /* Mobile navigation */
 
   /* Only collapse navigation when JavaScript is available */
 
@@ -1034,11 +1177,112 @@ small {
     background-color: var(--color-surface-elevated);
   }
 
+  /* Hero sections */
+
+  .hero {
+    padding-block: var(--space-xl);
+  }
+
+  .hero-content > p:not(.eyebrow) {
+    font-size: 1rem;
+  }
+
+  /* Statistics cards */
+
+  .homelab-stats,
+  .profile-stats {
+    padding-bottom: var(--space-xl);
+  }
+
+  .stats-grid {
+    gap: var(--space-sm);
+  }
+
+  .stat-card {
+    padding: var(--space-md);
+  }
+
+  /* Homepage — Server cards */
+
+  .server-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .server-card-content {
+    padding: var(--space-lg);
+  }
+
+  /* Server profiles — Content layouts */
+
+  .content-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  /* Server profiles — Specification tables */
+
+  .spec-table th,
+  .spec-table td {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .spec-table {
+    font-size: 0.875rem;
+  }
+
+  /* Reusable callouts */
+
+  .callout {
+    padding: var(--space-lg);
+  }
+
+  /* Application catalog */
+
+  .catalog-filters {
+    padding: var(--space-md);
+  }
+
+  /* Footer */
+
   .footer-top,
   .footer-bottom {
     flex-direction: column;
   }
 }
+
+/* Small mobile layouts */
+
+@media (max-width: 480px) {
+  /* Statistics and exploration cards */
+
+  .stats-grid,
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Server profiles — Service cards */
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Application catalog */
+
+  .application-grid,
+  .catalog-filters {
+    grid-template-columns: 1fr;
+  }
+
+  /* Full-width mobile buttons */
+
+  .hero-actions .button,
+  .section-actions .button,
+  .filter-actions .button {
+    width: 100%;
+  }
+}
+
+/* Respect reduced motion preferences */
 
 @media (prefers-reduced-motion: reduce) {
   *,
