@@ -77,7 +77,450 @@
     </header>
 
     <!-- Main page content -->
-    <main id="main-content" tabindex="-1"></main>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Monitoring introduction -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <p class="eyebrow">Monitoring &amp; observability</p>
+            <h1>Keeping an eye on things</h1>
+
+            <p>
+              Knowing that my servers are running is great, but I also like
+              knowing how well they're running.
+            </p>
+
+            <p>
+              I originally started exploring monitoring tools because I wanted
+              an easy way to keep track of system health without having to dig
+              through logs and information scattered across different places.
+              Curiosity also played a fairly significant role.
+            </p>
+
+            <p>
+              Turning all that information into visual dashboards gives me a
+              quick way to see whether everything is operating as expected.
+            </p>
+
+            <p class="hero-closing">
+              And, admittedly, there's something satisfying about having all
+              those graphs available.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#metrics" class="button button-primary">
+                Explore monitoring
+              </a>
+              <a href="containers.html" class="button button-secondary">
+                Browse applications
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monitoring statistics -->
+      <section class="profile-stats" aria-label="Monitoring statistics">
+        <div class="container">
+          <dl class="stats-grid">
+            <div class="stat-card">
+              <dt>Monitored servers</dt>
+              <dd>2</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Grafana dashboards</dt>
+              <dd>2</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Monitoring applications</dt>
+              <dd>6</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Metrics collection and visualization -->
+      <section class="page-section" id="metrics">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">The monitoring stack</p>
+            <h2>Turning metrics into something useful</h2>
+
+            <p>
+              The foundation of my monitoring stack consists of Prometheus, Node
+              Exporter, and Grafana.
+            </p>
+
+            <p>
+              Node Exporter makes system metrics available to Prometheus, which
+              collects and stores that information over time. Grafana then takes
+              those metrics and turns them into visual dashboards.
+            </p>
+
+            <p>
+              Each application has its own responsibility, but together they
+              give me a much more convenient way to understand what's happening
+              on my system.
+            </p>
+          </div>
+
+          <div class="metrics-pipeline">
+            <article class="metrics-stage">
+              <img
+                src="assets/images/logos/applications/prometheus-node-exporter.svg"
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <p class="eyebrow">01 / Export</p>
+              <h3>Node Exporter</h3>
+              <p>
+                Exposes system metrics such as CPU utilization, memory usage,
+                and filesystem statistics.
+              </p>
+            </article>
+
+            <span class="metrics-arrow" aria-hidden="true"> &#8594; </span>
+
+            <article class="metrics-stage">
+              <img
+                src="assets/images/logos/applications/prometheus.svg"
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <p class="eyebrow">02 / Collect</p>
+              <h3>Prometheus</h3>
+              <p>
+                Collects metrics at regular intervals and stores them as
+                time-series data.
+              </p>
+            </article>
+
+            <span class="metrics-arrow" aria-hidden="true"> &#8594; </span>
+
+            <article class="metrics-stage">
+              <img
+                src="assets/images/logos/applications/grafana.svg"
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+              <p class="eyebrow">03 / Visualize</p>
+              <h3>Grafana</h3>
+              <p>
+                Queries Prometheus and presents the collected metrics through
+                graphs, gauges, and dashboards.
+              </p>
+            </article>
+          </div>
+
+          <p class="metrics-caption">
+            I could gather much of this information manually through the command
+            line, but having it all available in one place makes checking system
+            health considerably easier.
+          </p>
+        </div>
+      </section>
+
+      <!-- System health dashboard -->
+      <section class="page-section" id="system-health">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Grafana / System health</p>
+            <h2>System health at a glance</h2>
+
+            <p>
+              One of my two Grafana dashboards is dedicated to system health. It
+              contains quite a bit of information, but its primary purpose is to
+              give me a quick overview of how Daedalus is doing.
+            </p>
+          </div>
+
+          <ul class="metric-list">
+            <li>System uptime</li>
+            <li>CPU utilization</li>
+            <li>Memory utilization</li>
+            <li>System temperatures</li>
+            <li>Available storage</li>
+          </ul>
+
+          <figure class="dashboard-figure">
+            <a
+              href="assets/images/screenshots/daedalus/grafana-system-health.png"
+            >
+              <img
+                src="assets/images/screenshots/daedalus/grafana-system-health.png"
+                alt="Grafana system health dashboard displaying resource
+                 utilization and system metrics for Daedalus"
+                loading="lazy"
+              />
+            </a>
+
+            <figcaption>
+              My Grafana system health dashboard on Daedalus. Select the
+              screenshot to view it at full size.
+            </figcaption>
+          </figure>
+
+          <div class="section-heading">
+            <p>
+              The dashboard allows me to quickly check whether anything looks
+              unusual without having to investigate each component individually.
+              Most of the time, a quick glance is all I need.
+            </p>
+          </div>
+
+          <aside class="callout">
+            <p class="eyebrow">What about Destiny?</p>
+            <h3>It's got its own systems</h3>
+
+            <p>
+              Destiny, much like its namesake, has its own built-in systems for
+              keeping track of its health. Unraid already provides a useful
+              collection of monitoring tools, so I've never felt the need to
+              duplicate that functionality.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- UPS monitoring -->
+      <section class="page-section" id="power">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Grafana / Power monitoring</p>
+            <h2>Keeping track of power</h2>
+
+            <p>
+              My second Grafana dashboard is dedicated entirely to my battery
+              backup.
+            </p>
+
+            <p>
+              I use a CyberPower uninterruptible power supply (UPS) to help
+              protect my equipment against power interruptions.
+            </p>
+
+            <p>
+              Using Network UPS Tools and NUT Exporter, I can make power-related
+              metrics available to Prometheus and visualize them in Grafana.
+            </p>
+          </div>
+
+          <ul class="metric-list">
+            <li>Input voltage</li>
+            <li>Output voltage</li>
+            <li>Battery charge</li>
+            <li>Estimated remaining runtime</li>
+          </ul>
+
+          <figure class="dashboard-figure">
+            <a href="assets/images/screenshots/daedalus/grafana-ups.png">
+              <img
+                src="assets/images/screenshots/daedalus/grafana-ups.png"
+                alt="Grafana UPS dashboard displaying voltage, battery
+                 charge, and estimated remaining runtime"
+                loading="lazy"
+              />
+            </a>
+
+            <figcaption>
+              My dedicated Grafana dashboard for monitoring the UPS. Select the
+              screenshot to view it at full size.
+            </figcaption>
+          </figure>
+
+          <div class="section-heading">
+            <p>
+              Do I need a dedicated dashboard to tell me how much battery life
+              my UPS has left? Nope. But I wanted to know if I could build one,
+              and now I have one.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Application availability -->
+      <section class="page-section" id="availability">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Uptime Kuma / Availability</p>
+            <h2>Knowing when something goes offline</h2>
+
+            <p>
+              While Grafana gives me a detailed look at system health, Uptime
+              Kuma helps me keep track of whether my applications are actually
+              available.
+            </p>
+
+            <p>
+              I use Uptime Kuma to monitor almost every container running on
+              both Destiny and Daedalus.
+            </p>
+          </div>
+
+          <figure class="dashboard-figure">
+            <a href="assets/images/screenshots/daedalus/uptime-kuma.png">
+              <img
+                src="assets/images/screenshots/daedalus/uptime-kuma.png"
+                alt="Uptime Kuma dashboard displaying the availability
+                 of services running on Destiny and Daedalus"
+                loading="lazy"
+              />
+            </a>
+
+            <figcaption>
+              Uptime Kuma keeps track of application availability across both
+              servers. Select the screenshot to view it at full size.
+            </figcaption>
+          </figure>
+
+          <div class="server-grid">
+            <article class="server-card">
+              <div class="server-card-content">
+                <p class="eyebrow">Notifications</p>
+                <h3>Letting me know</h3>
+
+                <p class="server-description">
+                  I've configured Discord notifications so that I'm alerted when
+                  a monitored service goes offline.
+                </p>
+
+                <p class="server-description">
+                  I don't need to have the dashboard open to know when something
+                  requires my attention.
+                </p>
+              </div>
+            </article>
+
+            <article class="server-card">
+              <div class="server-card-content">
+                <p class="eyebrow">Maintenance</p>
+                <h3>Planned downtime</h3>
+
+                <p class="server-description">
+                  I still use the dashboard frequently, particularly when
+                  performing updates. Uptime Kuma allows me to put individual
+                  monitors into maintenance mode, preventing unnecessary
+                  notifications while I'm intentionally taking applications
+                  offline.
+                </p>
+
+                <p class="server-description">
+                  There's no reason for my homelab to tell me something is down
+                  when I'm the one who took it down.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Container logs -->
+      <section class="page-section" id="logs">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Dozzle / Container logs</p>
+            <h2>Looking behind the scenes</h2>
+          </div>
+
+          <div class="content-split">
+            <div>
+              <p>
+                Dashboards are great for getting an overview, but sometimes I
+                need to see what's actually happening inside a container.
+              </p>
+
+              <p>That's where Dozzle comes in.</p>
+
+              <p>
+                Dozzle provides a convenient web interface for viewing Docker
+                container logs in real time without having to open a terminal
+                and retrieve them individually.
+              </p>
+
+              <p>
+                I use Dozzle exclusively on Daedalus. Unraid already provides
+                convenient access to container logs through its own web
+                interface, so there's little reason for me to run Dozzle on both
+                servers.
+              </p>
+
+              <a href="https://dozzle.dev/" class="card-link">
+                Learn more about Dozzle
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <aside class="callout">
+              <p class="eyebrow">Learning through logs</p>
+              <h3>Getting to know new applications</h3>
+
+              <p>
+                I generally don't spend much time looking at container logs
+                unless there's a problem. When I bring a new application online,
+                however, I tend to check its logs fairly frequently while I'm
+                getting familiar with how everything works.
+              </p>
+
+              <p>
+                It's another tool that makes troubleshooting a little more
+                convenient and helps me better understand the applications I'm
+                running.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal reflection -->
+      <section class="page-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Lessons learned</p>
+            <h2>Knowing where to start</h2>
+
+            <p>
+              Monitoring doesn't necessarily tell me what a problem is. What it
+              does is help me recognize that there's a problem in the first
+              place.
+            </p>
+
+            <p>
+              An unusual temperature, an unexpected increase in resource usage,
+              or an offline application gives me a starting point. From there, I
+              can dig deeper using the tools I've put together.
+            </p>
+
+            <p>
+              That's what I find most valuable about my monitoring
+              infrastructure. It's not about having a dashboard for absolutely
+              everything. It's about having the information available when I
+              need it.
+            </p>
+
+            <p>Although I certainly wouldn't rule out another dashboard.</p>
+          </div>
+
+          <div class="section-actions">
+            <a href="gallery.html" class="button button-primary">
+              Explore the gallery
+            </a>
+
+            <a href="containers.html" class="button button-secondary">
+              Browse applications
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Site footer -->
     <footer class="site-footer">

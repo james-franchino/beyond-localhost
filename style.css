@@ -1119,6 +1119,110 @@ small {
   line-height: 1.7;
 }
 
+/* Monitoring Page */
+
+.metrics-pipeline {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) auto
+    minmax(0, 1fr) auto
+    minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-md);
+  margin-block: var(--space-xl);
+}
+
+.metrics-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.metrics-stage img {
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-lg);
+  object-fit: contain;
+}
+
+.metrics-stage .eyebrow {
+  margin-bottom: var(--space-sm);
+}
+
+.metrics-stage p:last-child {
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+
+.metrics-arrow {
+  align-self: center;
+  color: var(--color-accent);
+  font-size: 1.75rem;
+}
+
+.metrics-caption {
+  max-width: 800px;
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.metric-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.metric-list li {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+}
+
+.dashboard-figure {
+  margin: 0 0 var(--space-xl);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.dashboard-figure a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.dashboard-figure a:focus-visible {
+  outline-offset: -4px;
+}
+
+.dashboard-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dashboard-figure figcaption {
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
 /* ========================================
    10. Responsive Design
    ======================================== */
@@ -1294,6 +1398,24 @@ small {
   .footer-top,
   .footer-bottom {
     flex-direction: column;
+  }
+
+  .metrics-pipeline {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .metrics-stage {
+    padding: var(--space-lg);
+  }
+
+  .metrics-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .dashboard-figure figcaption {
+    padding: var(--space-md);
   }
 }
 
