@@ -77,8 +77,1625 @@
     </header>
 
     <!-- Main page content -->
-    <main id="main-content" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1">
+      <!-- Application catalog introduction -->
+      <section class="hero" aria-labelledby="applications-heading">
+        <div class="container">
+          <div class="hero-content">
+            <img
+              src="assets/icons/container.svg"
+              alt=""
+              width="48"
+              height="48"
+              class="profile-icon"
+            />
 
+            <p class="eyebrow">The self-hosted life</p>
+
+            <h1 id="applications-heading">Applications &amp; services</h1>
+
+            <p>
+              A couple of computers sitting in my home wouldn't be particularly
+              interesting without the software running on them.
+            </p>
+
+            <p>
+              What started with Plex, Radarr, and Sonarr has grown into a
+              collection of applications covering everything from media
+              management and network infrastructure to document organization and
+              artificial intelligence.
+            </p>
+
+            <p>
+              Some of these applications have become an essential part of my
+              everyday life. Others are running simply because I wanted to see
+              what they could do.
+            </p>
+
+            <p>
+              Here's a look at what I'm currently self-hosting, what each
+              application does, and why I've given it a home in my homelab.
+            </p>
+
+            <p class="hero-closing">Do I need all of them? Probably not.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Application catalog -->
+      <section class="page-section" aria-labelledby="catalog-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Explore the software</p>
+
+            <h2 id="catalog-heading">Application catalog</h2>
+
+            <p>
+              Explore my applications by category or server, or search for
+              something specific.
+            </p>
+          </div>
+
+          <!-- Application catalog search and filter controls -->
+          <form class="catalog-filters" id="catalog-filters" hidden>
+            <div class="filter-field search-field">
+              <label for="application-search">Search applications</label>
+
+              <input
+                type="search"
+                id="application-search"
+                placeholder="Search by name or keyword..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-field">
+              <label for="category-filter">Category</label>
+
+              <select id="category-filter">
+                <option value="all">All categories</option>
+                <option value="media">Media &amp; streaming</option>
+                <option value="downloads">Downloads</option>
+                <option value="networking">Networking</option>
+                <option value="monitoring">Monitoring &amp; logging</option>
+                <option value="storage">Storage &amp; backups</option>
+                <option value="utilities">
+                  Productivity &amp; administration
+                </option>
+                <option value="ai">Artificial intelligence</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="server-filter">Server</label>
+
+              <select id="server-filter">
+                <option value="all">All servers</option>
+                <option value="destiny">Destiny</option>
+                <option value="daedalus">Daedalus</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="reset" class="button button-secondary">
+                Reset filters
+              </button>
+            </div>
+          </form>
+
+          <!-- Dynamic application count -->
+          <p
+            id="catalog-count"
+            class="catalog-count"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Showing 28 of 28 applications
+          </p>
+
+          <!-- Application cards -->
+          <div class="application-grid" id="application-grid">
+            <!-- ========================================
+               Media & Streaming
+               ======================================== -->
+
+            <!-- Plex -->
+            <article
+              class="application-card"
+              data-category="media"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/plex.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Plex</h3>
+                  <p class="application-category">Media &amp; streaming</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A media server that organizes personal media libraries and makes
+                them available across a variety of devices.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Plex is one of the original reasons my homelab exists. It's
+                  been running on Destiny since the beginning in 2017, and it's
+                  still one of my most frequently used applications.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://www.plex.tv/" class="card-link">
+                  Plex website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Radarr -->
+            <article
+              class="application-card"
+              data-category="media"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/radarr.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Radarr</h3>
+                  <p class="application-category">Media &amp; streaming</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A movie collection manager that automates searching,
+                downloading, renaming, and organizing movies using compatible
+                indexers and download clients.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Radarr has been part of my media setup since 2017. It handles
+                  much of the work involved in maintaining an organized movie
+                  library, leaving me more time to actually watch something.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://radarr.video/" class="card-link">
+                  Radarr website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Sonarr -->
+            <article
+              class="application-card"
+              data-category="media"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/sonarr.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Sonarr</h3>
+                  <p class="application-category">Media &amp; streaming</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A television series manager that monitors episodes, tracks
+                upcoming releases, and automates the acquisition and
+                organization of television libraries.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Sonarr does for my television library what Radarr does for my
+                  movie library. It's another application that's been running on
+                  Destiny since 2017, and a big part of my set-it-and-forget-it
+                  media setup.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://sonarr.tv/" class="card-link">
+                  Sonarr website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Prowlarr -->
+            <article
+              class="application-card"
+              data-category="media"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/prowlarr.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Prowlarr</h3>
+                  <p class="application-category">Media &amp; streaming</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A centralized indexer manager that integrates with applications
+                such as Radarr and Sonarr, allowing indexers to be configured
+                and managed in one place.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Rather than maintaining separate indexer configurations in
+                  Radarr and Sonarr, I can manage everything through Prowlarr.
+                  It's one less thing I have to maintain in multiple places.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://prowlarr.com/" class="card-link">
+                  Prowlarr website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Seerr -->
+            <article
+              class="application-card"
+              data-category="media"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/seerr.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Seerr</h3>
+                  <p class="application-category">Media &amp; streaming</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A media discovery and request management application that
+                integrates with media servers, Radarr, and Sonarr through a
+                user-friendly web interface.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Seerr gives me a convenient place to discover movies and
+                  television shows and manage requests without having to
+                  interact directly with Radarr or Sonarr.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://seerr.dev/" class="card-link">
+                  Seerr website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- tinyMediaManager -->
+            <article
+              class="application-card"
+              data-category="media"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/tiny-media-manager.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>tinyMediaManager</h3>
+                  <p class="application-category">Media &amp; streaming</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A media management application for organizing movie and
+                television collections, retrieving metadata, downloading
+                artwork, and managing file naming.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Automation is great, until it's not. Then it's nice to have
+                  more direct control over how a media library is organized.
+                  tinyMediaManager provides additional tools for managing
+                  metadata and artwork.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://www.tinymediamanager.org/" class="card-link">
+                  tinyMediaManager website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- ========================================
+               Downloads
+               ======================================== -->
+
+            <!-- qBittorrent -->
+            <article
+              class="application-card"
+              data-category="downloads"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/qbittorrent.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>qBittorrent</h3>
+                  <p class="application-category">Downloads</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                An open-source BitTorrent client with a web interface that
+                allows downloads to be managed remotely and integrates with
+                media automation applications.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  qBittorrent handles BitTorrent downloads on Destiny. I run it
+                  through Gluetun, which provides a dedicated VPN connection for
+                  its network traffic without affecting the rest of the server.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://www.qbittorrent.org/" class="card-link">
+                  qBittorrent website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- SABnzbd -->
+            <article
+              class="application-card"
+              data-category="downloads"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/sabnzbd.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>SABnzbd</h3>
+                  <p class="application-category">Downloads</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                An open-source Usenet download client that automates
+                downloading, verifying, repairing, and extracting files through
+                a browser-based interface.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  SABnzbd handles the Usenet side of my download setup. Its
+                  integration with Radarr and Sonarr allows it to work behind
+                  the scenes as part of my automated media management workflow.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://sabnzbd.org/" class="card-link">
+                  SABnzbd website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- ========================================
+               Networking
+               ======================================== -->
+
+            <!-- Gluetun -->
+            <article
+              class="application-card"
+              data-category="networking"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/gluetun.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Gluetun</h3>
+                  <p class="application-category">Networking</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A containerized VPN client that allows other Docker containers
+                to route their network traffic through an encrypted VPN
+                connection.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Gluetun allows me to route qBittorrent through a VPN without
+                  sending all of Destiny's network traffic through that same
+                  connection. It's a convenient example of what container
+                  networking can accomplish.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://github.com/qdm12/gluetun" class="card-link">
+                  Gluetun project
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- AdGuard Home -->
+            <article
+              class="application-card"
+              data-category="networking"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/adguard-home.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>AdGuard Home</h3>
+                  <p class="application-category">Networking</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A network-wide DNS filtering application that blocks
+                advertisements, trackers, and unwanted domains before devices
+                establish connections to them.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Rather than configuring an ad blocker on every device in my
+                  home, I can handle much of that filtering at the network
+                  level. AdGuard Home also gives me greater visibility into DNS
+                  activity on my network.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a
+                  href="https://adguard.com/en/adguard-home/overview.html"
+                  class="card-link"
+                >
+                  AdGuard Home website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Nginx Proxy Manager -->
+            <article
+              class="application-card"
+              data-category="networking"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/nginx-proxy-manager.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Nginx Proxy Manager</h3>
+                  <p class="application-category">Networking</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A web-based interface for managing Nginx reverse proxies, domain
+                names, access rules, and SSL/TLS certificates.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  With this many applications running, remembering individual IP
+                  addresses and port numbers gets old rather quickly. Nginx
+                  Proxy Manager lets me access my services through memorable
+                  domain names and HTTPS.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://nginxproxymanager.com/" class="card-link">
+                  Nginx Proxy Manager website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- TSDProxy -->
+            <article
+              class="application-card"
+              data-category="networking"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/tsd-proxy.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>TSDProxy</h3>
+                  <p class="application-category">Networking</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A reverse proxy that integrates Docker applications with
+                Tailscale, allowing individual services to be made available
+                through a private tailnet.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  TSDProxy provides another way to access self-hosted
+                  applications remotely without exposing them directly to the
+                  public internet. It combines the convenience of Docker with
+                  Tailscale's private networking.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a
+                  href="https://github.com/almeidapaulopt/tsdproxy"
+                  class="card-link"
+                >
+                  TSDProxy project
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- ========================================
+               Monitoring & Logging
+               ======================================== -->
+
+            <!-- Prometheus -->
+            <article
+              class="application-card"
+              data-category="monitoring"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/prometheus.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Prometheus</h3>
+                  <p class="application-category">Monitoring &amp; logging</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                An open-source monitoring system and time-series database that
+                collects, stores, and queries metrics from applications and
+                infrastructure.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Prometheus is the foundation of my monitoring setup. It
+                  collects metrics from various exporters and provides Grafana
+                  with the data it needs to visualize what's happening across my
+                  infrastructure.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://prometheus.io/" class="card-link">
+                  Prometheus website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Grafana -->
+            <article
+              class="application-card"
+              data-category="monitoring"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/grafana.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Grafana</h3>
+                  <p class="application-category">Monitoring &amp; logging</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A visualization platform that turns system metrics and other
+                data into interactive, customizable monitoring dashboards.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Because apparently knowing that my servers are running isn't
+                  enough. I also need graphs to prove it. Grafana gives me a
+                  visual representation of the metrics collected by Prometheus.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://grafana.com/" class="card-link">
+                  Grafana website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Node Exporter -->
+            <article
+              class="application-card"
+              data-category="monitoring"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/prometheus-node-exporter.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Node Exporter</h3>
+                  <p class="application-category">Monitoring &amp; logging</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A Prometheus exporter that exposes hardware and operating system
+                metrics, including CPU utilization, memory usage, disk activity,
+                and network statistics.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Node Exporter gives Prometheus access to detailed information
+                  about Daedalus. It helps me understand how the server is
+                  performing and how much of its available resources I'm
+                  actually using.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a
+                  href="https://github.com/prometheus/node_exporter"
+                  class="card-link"
+                >
+                  Node Exporter project
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- NUT Exporter -->
+            <article
+              class="application-card"
+              data-category="monitoring"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/nut.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>NUT Exporter</h3>
+                  <p class="application-category">Monitoring &amp; logging</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A Prometheus exporter that retrieves information from Network
+                UPS Tools (NUT), exposing metrics related to uninterruptible
+                power supplies.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Monitoring my servers is only part of the equation. NUT
+                  Exporter lets me include UPS information, such as battery
+                  charge, electrical load, and estimated runtime, in my
+                  monitoring dashboards.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://networkupstools.org/" class="card-link">
+                  Network UPS Tools website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Uptime Kuma -->
+            <article
+              class="application-card"
+              data-category="monitoring"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/uptime-kuma.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Uptime Kuma</h3>
+                  <p class="application-category">Monitoring &amp; logging</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A self-hosted availability monitoring application that checks
+                websites, network services, and other endpoints and can send
+                notifications when they become unavailable.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  With this many applications running, I'd rather not check each
+                  one individually to make sure it's working. Uptime Kuma gives
+                  me a convenient overview of which services are available.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a
+                  href="https://github.com/louislam/uptime-kuma"
+                  class="card-link"
+                >
+                  Uptime Kuma project
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Dozzle -->
+            <article
+              class="application-card"
+              data-category="monitoring"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/dozzle.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Dozzle</h3>
+                  <p class="application-category">Monitoring &amp; logging</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A lightweight, web-based Docker log viewer that provides
+                real-time access to container logs through a centralized
+                interface.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  When something stops working, the logs are usually one of the
+                  first places I look. Dozzle makes it easy to browse container
+                  logs without opening a separate terminal session for each
+                  application.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://dozzle.dev/" class="card-link">
+                  Dozzle website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- ========================================
+               Storage & Backups
+               ======================================== -->
+
+            <!-- Immich -->
+            <article
+              class="application-card"
+              data-category="storage"
+              data-servers="destiny"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/immich.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Immich</h3>
+                  <p class="application-category">Storage &amp; backups</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A self-hosted photo and video management platform with automatic
+                mobile uploads, intelligent search, albums, and a web-based
+                photo library.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Immich is a relatively recent addition to my homelab. I
+                  started using it in 2026 to back up and manage my photos on
+                  Destiny, giving me more control over where my personal
+                  memories are stored.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                </ul>
+
+                <a href="https://immich.app/" class="card-link">
+                  Immich website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Syncthing -->
+            <article
+              class="application-card"
+              data-category="storage"
+              data-servers="destiny daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/syncthing.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Syncthing</h3>
+                  <p class="application-category">Storage &amp; backups</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                An open-source, peer-to-peer file synchronization application
+                that keeps files synchronized across multiple devices without
+                requiring centralized cloud storage.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  I use Syncthing to keep files synchronized between Destiny,
+                  Daedalus, and occasionally my Mac. It's a convenient way to
+                  move and synchronize data without relying on a third-party
+                  cloud service.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://syncthing.net/" class="card-link">
+                  Syncthing website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Backrest -->
+            <article
+              class="application-card"
+              data-category="storage"
+              data-servers="destiny daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/backrest.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Backrest</h3>
+                  <p class="application-category">Storage &amp; backups</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A web-based interface and backup orchestration application for
+                Restic, providing scheduled backups, snapshot management, and
+                data restoration.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Having a large storage array doesn't eliminate the need for
+                  backups. Backrest helps me manage my backup strategy,
+                  including encrypted offsite backups stored in Backblaze B2.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Destiny</li>
+                  <li>Daedalus</li>
+                </ul>
+
+                <a
+                  href="https://github.com/garethgeorge/backrest"
+                  class="card-link"
+                >
+                  Backrest project
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- ========================================
+               Productivity & Administration
+               ======================================== -->
+
+            <!-- Paperless-ngx -->
+            <article
+              class="application-card"
+              data-category="utilities"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/paperless-ngx.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Paperless-ngx</h3>
+                  <p class="application-category">
+                    Productivity &amp; administration
+                  </p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A document management system that uses optical character
+                recognition to turn scanned documents into a searchable,
+                organized digital archive.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Paperless-ngx gives me a centralized place to organize
+                  documents and find them again without digging through folders.
+                  Being able to search the actual contents of documents is
+                  particularly useful.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://docs.paperless-ngx.com/" class="card-link">
+                  Paperless-ngx website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Stirling PDF -->
+            <article
+              class="application-card"
+              data-category="utilities"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/stirling-pdf.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Stirling PDF</h3>
+                  <p class="application-category">
+                    Productivity &amp; administration
+                  </p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A self-hosted collection of PDF tools for merging, splitting,
+                converting, compressing, and otherwise manipulating PDF
+                documents through a web interface.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  As a college student, I deal with more than my fair share of
+                  PDF documents. Stirling PDF lets me work with those files
+                  without having to upload them to some random website on the
+                  internet.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://www.stirlingpdf.com/" class="card-link">
+                  Stirling PDF website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- File Browser -->
+            <article
+              class="application-card"
+              data-category="utilities"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/file-browser.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>File Browser</h3>
+                  <p class="application-category">
+                    Productivity &amp; administration
+                  </p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A web-based file management application that allows users to
+                browse, upload, download, rename, and organize files stored on a
+                server.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  As much as I enjoy working in the terminal, sometimes a
+                  graphical file manager is simply more convenient. File Browser
+                  gives me another way to interact with files stored on
+                  Daedalus.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://filebrowser.org/" class="card-link">
+                  File Browser website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- code-server -->
+            <article
+              class="application-card"
+              data-category="utilities"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/coder.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>code-server</h3>
+                  <p class="application-category">
+                    Productivity &amp; administration
+                  </p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A browser-accessible development environment based on Visual
+                Studio Code that runs on a remote server rather than the device
+                accessing it.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  code-server gives me a familiar development environment
+                  directly on Daedalus. It's a useful alternative to editing
+                  configuration files entirely through the terminal, especially
+                  when working with longer YAML files.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a
+                  href="https://github.com/coder/code-server"
+                  class="card-link"
+                >
+                  code-server project
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+            <!-- Portainer -->
+            <article
+              class="application-card"
+              data-category="utilities"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/portainer-be.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Portainer</h3>
+                  <p class="application-category">
+                    Productivity &amp; administration
+                  </p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A container management platform that provides a graphical
+                interface for deploying and managing containers, Compose stacks,
+                images, networks, and storage volumes.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  I use Portainer Business Edition to manage the Docker
+                  environment on Daedalus. It gives me a convenient overview of
+                  my infrastructure while retaining the flexibility and control
+                  of Docker Compose.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://www.portainer.io/" class="card-link">
+                  Portainer website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- ========================================
+               Artificial Intelligence
+               ======================================== -->
+
+            <!-- Ollama -->
+            <article
+              class="application-card"
+              data-category="ai"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/ollama.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Ollama</h3>
+                  <p class="application-category">Artificial intelligence</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A platform for downloading, managing, and running large language
+                models locally, with support for GPU acceleration and
+                integration with other applications through an API.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Having a dedicated NVIDIA GPU in Daedalus gave me an
+                  opportunity to experiment with local AI. I haven't found much
+                  practical use for it yet, but learning how these models run on
+                  my own hardware has been interesting.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://ollama.com/" class="card-link">
+                  Ollama website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Open WebUI -->
+            <article
+              class="application-card"
+              data-category="ai"
+              data-servers="daedalus"
+            >
+              <header class="application-header">
+                <img
+                  src="assets/images/logos/applications/open-webui-light.svg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="application-logo"
+                  loading="lazy"
+                />
+
+                <div>
+                  <h3>Open WebUI</h3>
+                  <p class="application-category">Artificial intelligence</p>
+                </div>
+              </header>
+
+              <p class="application-description">
+                A self-hosted, browser-based interface for interacting with
+                language models, including those running locally through Ollama.
+              </p>
+
+              <div class="application-use">
+                <h4>Why I use it</h4>
+
+                <p>
+                  Open WebUI gives me a familiar chat interface for
+                  experimenting with the models running on Daedalus. It's
+                  interesting to have something resembling a cloud-based AI
+                  service running entirely on a computer in my own home.
+                </p>
+              </div>
+
+              <footer class="application-footer">
+                <ul class="tag-list server-tags" aria-label="Available on">
+                  <li>Daedalus</li>
+                </ul>
+
+                <a href="https://openwebui.com/" class="card-link">
+                  Open WebUI website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Displayed when no applications match the filters -->
+          <div id="catalog-empty" class="catalog-empty" hidden>
+            <img
+              src="assets/icons/container.svg"
+              alt=""
+              width="40"
+              height="40"
+            />
+
+            <h3>No applications found</h3>
+
+            <p>
+              No applications match your current search and filters. Try a
+              different search term or reset your filters.
+            </p>
+
+            <button
+              type="button"
+              id="empty-reset"
+              class="button button-secondary"
+            >
+              Reset filters
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
     <!-- Site footer -->
     <footer class="site-footer">
       <div class="container footer-content">

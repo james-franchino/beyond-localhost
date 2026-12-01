@@ -53,3 +53,100 @@ if (menuToggle && primaryNav) {
     }
   });
 }
+
+/* ========================================
+   Application Catalog
+   ======================================== */
+
+// Initialize the catalog only on the Applications page.
+function initializeApplicationCatalog() {
+  const filterForm = document.getElementById("catalog-filters");
+
+  if (!filterForm) {
+    return;
+  }
+
+  // Collect the catalog controls and application cards.
+  const searchInput = document.getElementById("application-search");
+  const categoryFilter = document.getElementById("category-filter");
+  const serverFilter = document.getElementById("server-filter");
+  const resultCount = document.getElementById("catalog-count");
+  const emptyState = document.getElementById("catalog-empty");
+  const emptyReset = document.getElementById("empty-reset");
+
+  const applicationCards = document.querySelectorAll(".application-card");
+
+  const totalApplications = applicationCards.length;
+
+  // Display applications that match all active filters.
+  function filterApplications() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const selectedCategory = categoryFilter.value;
+    const selectedServer = serverFilter.value;
+
+    let visibleApplications = 0;
+
+    applicationCards.forEach(function (card) {
+      // Search the application name, description, and use case.
+      const applicationText = card.textContent.toLowerCase();
+
+      // Retrieve the category and server data attributes.
+      const category = card.dataset.category;
+      const servers = card.dataset.servers.split(/\s+/);
+
+      // Determine whether the card matches each filter.
+      const matchesSearch = applicationText.includes(searchTerm);
+
+      const matchesCategory =
+        selectedCategory === "all" || category === selectedCategory;
+
+      const matchesServer =
+        selectedServer === "all" || servers.includes(selectedServer);
+
+      // All three conditions must be satisfied.
+      const isVisible = matchesSearch && matchesCategory && matchesServer;
+
+      card.hidden = !isVisible;
+
+      if (isVisible) {
+        visibleApplications++;
+      }
+    });
+
+    // Update the visible application count.
+    resultCount.textContent =
+      `Showing ${visibleApplications} of ` +
+      `${totalApplications} applications`;
+
+    // Display the empty state when no cards match.
+    emptyState.hidden = visibleApplications !== 0;
+  }
+
+  // Update results whenever a filter changes.
+  searchInput.addEventListener("input", filterApplications);
+  categoryFilter.addEventListener("change", filterApplications);
+  serverFilter.addEventListener("change", filterApplications);
+
+  // Prevent the form from submitting or reloading the page.
+  filterForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+  });
+
+  // Wait until the browser has restored the default values.
+  filterForm.addEventListener("reset", function () {
+    requestAnimationFrame(filterApplications);
+  });
+
+  // Allow filters to be reset from the empty-results message.
+  emptyReset.addEventListener("click", function () {
+    filterForm.reset();
+    searchInput.focus();
+  });
+
+  // Reveal the controls only after initialization succeeds.
+  filterApplications();
+  filterForm.hidden = false;
+}
+
+// Initialize the application catalog.
+initializeApplicationCatalog();

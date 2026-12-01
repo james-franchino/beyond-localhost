@@ -35,6 +35,68 @@ under open-source licenses.
 - GitHub's logo is a trademark of GitHub, Inc.
 - Used to identify and link to the project's GitHub repository.
 
+## Dashboard Icons
+
+The application logos used throughout Beyond Localhost were
+obtained from Dashboard Icons, a community-maintained
+collection of icons for self-hosted applications, services,
+and tools.
+
+- Source: https://github.com/homarr-labs/dashboard-icons
+- Website: https://dashboardicons.com/
+- Repository license: Apache License 2.0
+- License text: [LICENSE.txt](assets/images/logos/applications/LICENSE.txt)
+- Asset location: `assets/images/logos/applications/`
+
+### Included assets
+
+- `adguard-home.svg`
+- `backrest.svg`
+- `coder.svg`
+- `dozzle.svg`
+- `file-browser.svg`
+- `gluetun.svg`
+- `grafana.svg`
+- `immich.svg`
+- `nginx-proxy-manager.svg`
+- `nut.svg`
+- `ollama.svg`
+- `open-webui-light.svg`
+- `paperless-ngx.svg`
+- `plex.svg`
+- `portainer-be.svg`
+- `prometheus.svg`
+- `prometheus-node-exporter.svg`
+- `prowlarr.svg`
+- `qbittorrent.svg`
+- `radarr.svg`
+- `sabnzbd.svg`
+- `seerr.svg`
+- `sonarr.svg`
+- `stirling-pdf.svg`
+- `syncthing.svg`
+- `tiny-media-manager.svg`
+- `tsd-proxy.svg`
+- `uptime-kuma.svg`
+
+### Third-party copyrights and trademarks
+
+Individual application names, logos, and trademarks belong
+to their respective owners and may be subject to separate
+copyright, licensing, and trademark requirements.
+
+These assets are used for identification, informational,
+and educational purposes as part of a personal college
+web development project.
+
+Beyond Localhost is an independent project and is not
+affiliated with, sponsored by, or endorsed by Dashboard
+Icons or the developers of the featured applications.
+
+The Apache License 2.0 applicable to the Dashboard Icons
+repository does not supersede the intellectual property
+rights of individual application owners.
+
 ### License Notices
 
 ISC License
