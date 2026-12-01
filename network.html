@@ -75,7 +75,512 @@
     </header>
 
     <!-- Main page content -->
-    <main id="main-content" tabindex="-1"></main>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Networking introduction -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <p class="eyebrow">Networking &amp; infrastructure</p>
+            <h1>Behind the connections</h1>
+
+            <p>
+              Running a collection of self-hosted applications is pretty easy.
+              Figuring out how to connect to all of them securely is another.
+            </p>
+
+            <p>
+              My networking setup has evolved alongside my homelab. What started
+              as a fairly ordinary home network now includes network-wide DNS
+              filtering, a reverse proxy, trusted HTTPS certificates, private
+              remote access, and dedicated VPN connections for individual
+              containers.
+            </p>
+
+            <p>
+              None of this happened overnight. Most of it came about because I
+              found a problem, wanted to make something more convenient, or I
+              just wanted to understand how something worked.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#infrastructure" class="button button-primary">
+                Explore the network
+              </a>
+              <a href="containers.html" class="button button-secondary">
+                Browse applications
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Network statistics -->
+      <section class="profile-stats" aria-label="Network specifications">
+        <div class="container">
+          <dl class="stats-grid">
+            <div class="stat-card">
+              <dt>Download speed</dt>
+              <dd>1 Gbps</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Upload speed</dt>
+              <dd>100 Mbps</dd>
+            </div>
+
+            <div class="stat-card">
+              <dt>Wireless standard</dt>
+              <dd>Wi-Fi 7</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Network infrastructure -->
+      <section class="page-section" id="infrastructure">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">The infrastructure</p>
+            <h2>The foundation</h2>
+
+            <p>
+              My home network is built around an ASUS RT-BE88U router and a
+              gigabit internet connection through Cox. Both Destiny and Daedalus
+              operate within this network, providing services to my computers
+              and other devices.
+            </p>
+
+            <p>
+              The router provides the foundation, but much of the interesting
+              networking functionality is handled by applications running on the
+              servers themselves.
+            </p>
+          </div>
+
+          <div class="content-split">
+            <div>
+              <h3>Network specifications</h3>
+
+              <table class="spec-table">
+                <caption class="visually-hidden">
+                  Home network specifications
+                </caption>
+                <tbody>
+                  <tr>
+                    <th scope="row">Router</th>
+                    <td>ASUS RT-BE88U</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Wireless</th>
+                    <td>Wi-Fi 7 (802.11be)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Internet provider</th>
+                    <td>Cox Communications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Download</th>
+                    <td>1 Gbps</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Upload</th>
+                    <td>100 Mbps</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">DNS resolver</th>
+                    <td>AdGuard Home</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Public DNS provider</th>
+                    <td>Namecheap (public DNS)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <h3>Two servers, one network</h3>
+
+              <p>
+                Destiny handles most of my storage and media needs, while
+                Daedalus is responsible for much of the networking
+                infrastructure that makes my self-hosted applications convenient
+                to access.
+              </p>
+
+              <p>
+                Although the two servers run different operating systems and
+                serve different purposes, they work together as part of the same
+                infrastructure.
+              </p>
+
+              <div class="section-actions">
+                <a href="destiny.html" class="button button-secondary">
+                  Meet Destiny
+                </a>
+                <a href="daedalus.html" class="button button-secondary">
+                  Meet Daedalus
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DNS filtering -->
+      <section class="page-section" id="dns">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">DNS &amp; filtering</p>
+            <h2>Blocking ads at the network level</h2>
+          </div>
+
+          <div class="content-split">
+            <div>
+              <p>
+                My interest in network-wide ad blocking started when Google's
+                transition to Manifest V3 began placing additional restrictions
+                on browser-based ad blockers.
+              </p>
+
+              <p>
+                Rather than relying entirely on browser extensions, I wanted to
+                see how much unwanted traffic I could block at the network
+                level. That's what led me to AdGuard Home.
+              </p>
+
+              <p>
+                AdGuard Home runs on Daedalus, and my ASUS router is configured
+                to use it for DNS resolution. This means that my servers, Mac,
+                mobile devices, and other devices connected to my home network
+                can all benefit from centralized DNS filtering without requiring
+                individual ad-blocking software.
+              </p>
+
+              <p>
+                DNS filtering isn't a complete replacement for browser-based ad
+                blocking, but it provides another layer of protection across my
+                network.
+              </p>
+
+              <a
+                href="https://adguard.com/en/adguard-home/overview.html"
+                class="card-link"
+              >
+                Learn more about AdGuard Home
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <div>
+              <aside class="callout">
+                <p class="eyebrow">More than ad blocking</p>
+                <h3>Local DNS resolution</h3>
+
+                <p>
+                  AdGuard Home also serves another important purpose in my
+                  homelab.
+                </p>
+
+                <p>
+                  Using DNS rewrites, I can resolve my internal domain names to
+                  Nginx Proxy Manager, allowing me to access my self-hosted
+                  applications using memorable addresses rather than IP
+                  addresses and port numbers.
+                </p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reverse proxy and HTTPS -->
+      <section class="page-section" id="reverse-proxy">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Reverse proxy &amp; HTTPS</p>
+            <h2>Beyond IP addresses and port numbers</h2>
+
+            <p>
+              One of the inconveniences of running numerous self-hosted
+              applications is remembering how to access all of them.
+            </p>
+
+            <p>
+              Remembering a different IP address and port number for every
+              application gets old rather quickly.
+            </p>
+
+            <p>
+              I use Nginx Proxy Manager to give my internal services memorable
+              domain names and trusted HTTPS certificates.
+            </p>
+
+            <p>
+              My public DNS records are managed through Namecheap, and I use
+              DNS-based certificate validation to obtain wildcard certificates
+              without exposing my web services to the internet.
+            </p>
+
+            <p>
+              Despite using a publicly registered domain, the services
+              themselves are intended for private access.
+            </p>
+
+            <p>
+              It's an elaborate solution to the problem of not wanting to
+              remember port numbers, but it's also one of the most convenient
+              additions to my homelab.
+            </p>
+
+            <a href="https://nginxproxymanager.com/" class="card-link">
+              Learn more about Nginx Proxy Manager
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Private remote access -->
+      <section class="page-section" id="remote-access">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Private remote access</p>
+            <h2>Taking my homelab with me</h2>
+
+            <p>
+              One of the things I love about self-hosting is being able to
+              access my own infrastructure even when I'm not home.
+            </p>
+
+            <p>
+              Tailscale makes that possible by creating a private, encrypted
+              network between my devices.
+            </p>
+          </div>
+
+          <div class="server-grid">
+            <article class="server-card">
+              <div class="server-card-content">
+                <p class="eyebrow">Destiny</p>
+                <h3>Tailscale on Unraid</h3>
+
+                <p class="server-description">
+                  Unraid's integrated Tailscale support makes connecting to
+                  Destiny particularly straightforward. I can access my server
+                  remotely without having to expose its individual applications
+                  to the internet.
+                </p>
+
+                <a href="https://tailscale.com/" class="card-link">
+                  Tailscale website
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="server-card">
+              <div class="server-card-content">
+                <p class="eyebrow">Daedalus</p>
+                <h3>TSDProxy</h3>
+
+                <p class="server-description">
+                  TSDProxy integrates Docker applications with Tailscale,
+                  allowing individual services to be made available through my
+                  private network.
+                </p>
+
+                <p class="server-description">
+                  I'm not actively using TSDProxy at the moment, but it's there
+                  if I decide I need it. Not every application in my homelab
+                  necessarily has a full-time job.
+                </p>
+
+                <a
+                  href="https://github.com/almeidapaulopt/tsdproxy"
+                  class="card-link"
+                >
+                  TSDProxy repository
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VPN isolation -->
+      <section class="page-section" id="vpn">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Container networking</p>
+            <h2>Keeping VPN traffic separate</h2>
+          </div>
+
+          <div class="content-split">
+            <div>
+              <p>
+                Not every application needs to use the same network connection.
+              </p>
+
+              <p>
+                On Destiny, I use Gluetun to provide a dedicated VPN connection
+                for qBittorrent. Rather than routing all of Destiny's traffic
+                through a VPN, I can isolate the traffic from that particular
+                container.
+              </p>
+
+              <p>The rest of the server continues operating normally.</p>
+
+              <p>
+                It's a good example of the flexibility that Docker networking
+                gives me, even if getting Docker networking to cooperate isn't
+                always quite as straightforward as I want it to be.
+              </p>
+            </div>
+
+            <article class="callout">
+              <p class="eyebrow">How it works</p>
+              <h3>Container-level VPN isolation</h3>
+
+              <div class="network-flow">
+                <div class="network-flow-node">
+                  <img
+                    src="assets/images/logos/applications/qbittorrent.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                  />
+                  <span>qBittorrent</span>
+                </div>
+
+                <span class="network-flow-arrow" aria-hidden="true"
+                  >&#8595;</span
+                >
+
+                <div class="network-flow-node">
+                  <img
+                    src="assets/images/logos/applications/gluetun.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                  />
+                  <span>Gluetun</span>
+                </div>
+
+                <span class="network-flow-arrow" aria-hidden="true"
+                  >&#8595;</span
+                >
+
+                <div class="network-flow-node">
+                  <span>Encrypted VPN tunnel</span>
+                </div>
+
+                <span class="network-flow-arrow" aria-hidden="true"
+                  >&#8595;</span
+                >
+
+                <div class="network-flow-node">
+                  <span>Internet</span>
+                </div>
+              </div>
+
+              <p class="network-flow-caption">
+                qBittorrent shares Gluetun's network namespace, allowing its
+                internet traffic to travel through the VPN tunnel independently
+                of Destiny's other applications.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security philosophy -->
+      <section class="page-section" id="security">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Private by default</p>
+            <h2>Keeping private services private</h2>
+
+            <p>
+              With the exception of Plex, which I share with my girlfriend, my
+              self-hosted applications aren't directly exposed to the public
+              internet.
+            </p>
+
+            <p>
+              Everything else is either accessible privately through Tailscale
+              or restricted to my local network.
+            </p>
+
+            <p>
+              For my purposes, there simply isn't much reason to make these
+              services publicly accessible. I can enjoy the convenience of
+              accessing my own infrastructure remotely without opening every
+              application to the outside world.
+            </p>
+          </div>
+
+          <div class="callout">
+            <h3>Self-hosted doesn't have to mean public.</h3>
+
+            <p>
+              Running an application on my own hardware doesn't mean it needs to
+              be accessible to everyone. Most of my applications are intended
+              for an audience of exactly one.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal reflection -->
+      <section class="page-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Lessons learned</p>
+            <h2>Learning through troubleshooting</h2>
+
+            <p>
+              Networking hasn't always been the easiest part of building my
+              homelab.
+            </p>
+
+            <p>
+              Docker networking, in particular, has provided its fair share of
+              frustrations. Between container networks, DNS resolution, reverse
+              proxies, and VPN connections, there are plenty of opportunities
+              for something to break.
+            </p>
+
+            <p>
+              But every time I troubleshoot a problem and eventually figure out
+              what went wrong, I come away understanding something I didn't
+              before.
+            </p>
+
+            <p>There's something very satisfying about that.</p>
+
+            <p>
+              And considering how often I've managed to create my own networking
+              problems, I've had plenty of opportunities to learn.
+            </p>
+          </div>
+
+          <div class="section-actions">
+            <a href="monitoring.html" class="button button-primary">
+              Explore monitoring
+            </a>
+
+            <a href="containers.html" class="button button-secondary">
+              Browse applications
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Site footer -->
     <footer class="site-footer">
