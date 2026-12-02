@@ -1440,6 +1440,29 @@ body.lightbox-open {
   cursor: not-allowed;
 }
 
+/* About Page */
+
+.about-aside {
+  max-width: 800px;
+  margin-top: var(--space-xl);
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.about-technologies {
+  margin-bottom: var(--space-xl);
+}
+
+.about-closing {
+  max-width: 800px;
+  margin-top: var(--space-xl);
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
 /* ========================================
    10. Responsive Design
    ======================================== */
