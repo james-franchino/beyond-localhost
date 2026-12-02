@@ -150,3 +150,171 @@ function initializeApplicationCatalog() {
 
 // Initialize the application catalog.
 initializeApplicationCatalog();
+
+// Gallery filtering and accessible screenshot lightbox
+function initializeGallery() {
+  const gallery = document.querySelector(".gallery-grid");
+  const filters = document.getElementById("gallery-filters");
+  const count = document.getElementById("gallery-count");
+  const lightbox = document.getElementById("gallery-lightbox");
+
+  // Only initialize on the Gallery page.
+  if (!gallery || !filters || !count || !lightbox) {
+    return;
+  }
+
+  const cards = Array.from(gallery.querySelectorAll(".gallery-card"));
+
+  const filterButtons = Array.from(filters.querySelectorAll(".gallery-filter"));
+
+  const lightboxImage = document.getElementById("lightbox-image");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCount = document.getElementById("lightbox-count");
+  const originalLink = document.getElementById("lightbox-original");
+  const closeButton = document.getElementById("lightbox-close");
+  const previousButton = document.getElementById("lightbox-previous");
+  const nextButton = document.getElementById("lightbox-next");
+
+  let visibleCards = [...cards];
+  let currentIndex = 0;
+  let lastFocusedLink = null;
+
+  // Filter screenshots by their assigned category.
+  function filterGallery(category) {
+    cards.forEach((card) => {
+      const matches = category === "all" || card.dataset.category === category;
+
+      card.hidden = !matches;
+    });
+
+    visibleCards = cards.filter((card) => !card.hidden);
+
+    filterButtons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.filter === category),
+      );
+    });
+
+    const total = visibleCards.length;
+
+    count.textContent = `Showing ${total} ${total === 1 ? "screenshot" : "screenshots"}`;
+  }
+
+  // Update the lightbox with the selected screenshot.
+  function showScreenshot(index) {
+    if (index < 0 || index >= visibleCards.length) {
+      return;
+    }
+
+    currentIndex = index;
+
+    const card = visibleCards[currentIndex];
+    const image = card.querySelector("img");
+    const link = card.querySelector(".gallery-image");
+    const title = card.querySelector("h3");
+    const caption = card.querySelector("figcaption > p:last-child");
+
+    lightboxImage.src = link.href;
+    lightboxImage.alt = image.alt;
+    lightboxTitle.textContent = title.textContent;
+    lightboxCaption.textContent = caption.textContent;
+    originalLink.href = link.href;
+
+    lightboxCount.textContent = `${currentIndex + 1} of ${visibleCards.length}`;
+
+    previousButton.disabled = currentIndex === 0;
+
+    nextButton.disabled = currentIndex === visibleCards.length - 1;
+  }
+
+  // Open the selected screenshot in the modal dialog.
+  function openLightbox(card, link) {
+    const index = visibleCards.indexOf(card);
+
+    if (index === -1) {
+      return;
+    }
+
+    lastFocusedLink = link;
+
+    showScreenshot(index);
+    lightbox.showModal();
+
+    document.body.classList.add("lightbox-open");
+  }
+
+  // Category filter controls.
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterGallery(button.dataset.filter);
+    });
+  });
+
+  // Preserve normal image links when modal dialogs are unsupported.
+  if (typeof lightbox.showModal === "function") {
+    cards.forEach((card) => {
+      const link = card.querySelector(".gallery-image");
+
+      link.addEventListener("click", (event) => {
+        // Preserve modified clicks and normal browser shortcuts.
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+          return;
+        }
+
+        event.preventDefault();
+        openLightbox(card, link);
+      });
+    });
+  }
+
+  // Lightbox navigation controls.
+  previousButton.addEventListener("click", () => {
+    showScreenshot(currentIndex - 1);
+  });
+
+  nextButton.addEventListener("click", () => {
+    showScreenshot(currentIndex + 1);
+  });
+
+  closeButton.addEventListener("click", () => {
+    lightbox.close();
+  });
+
+  // Keyboard navigation within the open lightbox.
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showScreenshot(currentIndex - 1);
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showScreenshot(currentIndex + 1);
+    }
+  });
+
+  // Close when clicking outside the dialog content.
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+    }
+  });
+
+  // Restore scrolling and keyboard focus when closed.
+  lightbox.addEventListener("close", () => {
+    document.body.classList.remove("lightbox-open");
+    lightboxImage.removeAttribute("src");
+
+    if (lastFocusedLink) {
+      lastFocusedLink.focus();
+    }
+  });
+
+  // Reveal filters only when JavaScript is available.
+  filterGallery("all");
+  filters.hidden = false;
+}
+
+initializeGallery();

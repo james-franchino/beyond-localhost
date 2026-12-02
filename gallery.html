@@ -74,8 +74,463 @@
       </div>
     </header>
 
-    <!-- Main page content -->
-    <main id="main-content" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1">
+      <!-- Gallery introduction -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <p class="eyebrow">The homelab in pictures</p>
+            <h1>A look behind the scenes</h1>
+
+            <p>
+              I've spent quite a bit of this website talking about my servers,
+              the applications I run, and how everything works together. Here's
+              a chance to actually see some of it.
+            </p>
+
+            <p>
+              This is a collection of screenshots from around my homelab, from
+              server management interfaces and monitoring dashboards to some of
+              the applications I use regularly.
+            </p>
+
+            <p>
+              It's not always particularly glamorous, but this is what my little
+              corner of the self-hosted world looks like.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#screenshots" class="button button-primary">
+                Explore the gallery
+              </a>
+              <a href="containers.html" class="button button-secondary">
+                Browse applications
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshot gallery -->
+      <section class="page-section" id="screenshots">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Behind the screens</p>
+            <h2>Life inside the homelab</h2>
+
+            <p>
+              Select any screenshot to take a closer look. Some images have been
+              redacted to keep private network information and other sensitive
+              details out of public view.
+            </p>
+          </div>
+
+          <!-- Gallery category filters -->
+          <div
+            class="gallery-filters"
+            id="gallery-filters"
+            role="group"
+            aria-label="Filter screenshots by category"
+            hidden
+          >
+            <button
+              type="button"
+              class="gallery-filter"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All screenshots
+            </button>
+
+            <button
+              type="button"
+              class="gallery-filter"
+              data-filter="destiny"
+              aria-pressed="false"
+            >
+              Destiny
+            </button>
+
+            <button
+              type="button"
+              class="gallery-filter"
+              data-filter="daedalus"
+              aria-pressed="false"
+            >
+              Daedalus
+            </button>
+
+            <button
+              type="button"
+              class="gallery-filter"
+              data-filter="networking"
+              aria-pressed="false"
+            >
+              Networking
+            </button>
+
+            <button
+              type="button"
+              class="gallery-filter"
+              data-filter="monitoring"
+              aria-pressed="false"
+            >
+              Monitoring
+            </button>
+          </div>
+
+          <p class="gallery-count" id="gallery-count" role="status">
+            Showing 11 screenshots
+          </p>
+
+          <div class="gallery-grid">
+            <!-- Destiny screenshots -->
+            <figure class="gallery-card" data-category="destiny">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/destiny/unraid_dash.png"
+              >
+                <img
+                  src="assets/images/screenshots/destiny/unraid_dash.png"
+                  alt="Unraid dashboard displaying Destiny's system information"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Destiny / Unraid</p>
+                <h3>Unraid dashboard</h3>
+                <p>
+                  The main dashboard on Destiny, providing an overview of system
+                  health, hardware, and running services.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="destiny">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/destiny/unraid-storage.png"
+              >
+                <img
+                  src="assets/images/screenshots/destiny/unraid-storage.png"
+                  alt="Unraid storage interface showing array and cache drives"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Destiny / Storage</p>
+                <h3>The storage array</h3>
+                <p>
+                  A look at the drives that make up Destiny's storage array,
+                  along with its parity and cache drives.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="destiny">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/destiny/unraid-docker.png"
+              >
+                <img
+                  src="assets/images/screenshots/destiny/unraid-docker.png"
+                  alt="Docker management interface on the Unraid server"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Destiny / Docker</p>
+                <h3>Containers on Unraid</h3>
+                <p>
+                  Unraid's built-in Docker management interface, where most of
+                  my media and storage applications live.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Daedalus screenshots -->
+            <figure class="gallery-card" data-category="daedalus">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/fastfetch.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/fastfetch.png"
+                  alt="Rocky Linux terminal displaying system information for Daedalus"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Daedalus / Linux</p>
+                <h3>At the command line</h3>
+                <p>
+                  A look at Daedalus through the terminal, where much of my
+                  Linux administration and troubleshooting happens.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="daedalus">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/portainer-dashboard.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/portainer-dashboard.png"
+                  alt="Portainer interface for managing Docker on Daedalus"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Daedalus / Docker</p>
+                <h3>Managing Docker with Portainer</h3>
+                <p>
+                  A look at the container management interface I use to manage
+                  Docker applications on Daedalus.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Networking screenshots -->
+            <figure class="gallery-card" data-category="networking">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/adguard-home.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/adguard-home.png"
+                  alt="AdGuard Home dashboard displaying DNS filtering statistics"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Networking / DNS</p>
+                <h3>AdGuard Home</h3>
+                <p>
+                  Network-wide DNS filtering in action, with statistics showing
+                  DNS activity and blocked requests.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="networking">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/nginx-proxy-manager.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/nginx-proxy-manager.png"
+                  alt="Partial view of configured proxy hosts in Nginx Proxy Manager"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Networking / Reverse proxy</p>
+                <h3>Nginx Proxy Manager</h3>
+                <p>
+                  A partial look at my configured proxy hosts. This screenshot
+                  shows only a portion of the applications I access through
+                  friendly internal domain names.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Monitoring screenshots -->
+            <figure class="gallery-card" data-category="monitoring">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/grafana-system-health.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/grafana-system-health.png"
+                  alt="Grafana dashboard displaying CPU, memory, temperature, and storage metrics"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Monitoring / Grafana</p>
+                <h3>System health dashboard</h3>
+                <p>
+                  My Grafana dashboard for keeping track of resource utilization
+                  and overall system health on Daedalus.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="monitoring">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/grafana-ups.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/grafana-ups.png"
+                  alt="Grafana UPS dashboard displaying battery charge, voltage, load, and runtime"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Monitoring / Power</p>
+                <h3>Keeping track of power</h3>
+                <p>
+                  A dedicated dashboard for monitoring my battery backup,
+                  including charge level, voltage, load, and estimated remaining
+                  runtime.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="monitoring">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/uptime-kuma.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/uptime-kuma.png"
+                  alt="Uptime Kuma dashboard showing service availability and maintenance history"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Monitoring / Availability</p>
+                <h3>Uptime Kuma</h3>
+                <p>
+                  Keeping track of application availability across both servers,
+                  including service status and maintenance history.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="monitoring">
+              <a
+                class="gallery-image"
+                href="assets/images/screenshots/daedalus/dozzle-logs.png"
+              >
+                <img
+                  src="assets/images/screenshots/daedalus/dozzle-logs.png"
+                  alt="Dozzle interface displaying real-time Docker container logs"
+                  loading="lazy"
+                />
+              </a>
+
+              <figcaption>
+                <p class="eyebrow">Monitoring / Container logs</p>
+                <h3>Looking through logs</h3>
+                <p>
+                  Dozzle provides a convenient way to view Docker container logs
+                  in real time without having to retrieve them individually
+                  through the terminal.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery closing -->
+      <section class="page-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Always evolving</p>
+            <h2>A snapshot in time</h2>
+
+            <p>
+              These screenshots represent my homelab as it exists today. Knowing
+              me, some of it will probably look a little different before long.
+            </p>
+
+            <p>
+              There's always another application to try, another configuration
+              to experiment with, or another problem waiting for me to solve.
+            </p>
+
+            <p>That's part of what makes this hobby so fun.</p>
+          </div>
+
+          <div class="section-actions">
+            <a href="about.html" class="button button-primary">
+              More about me
+            </a>
+
+            <a href="index.html" class="button button-secondary">
+              Back to home
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accessible screenshot lightbox -->
+      <dialog
+        class="gallery-lightbox"
+        id="gallery-lightbox"
+        aria-labelledby="lightbox-title"
+        aria-describedby="lightbox-caption"
+      >
+        <div class="lightbox-content">
+          <header class="lightbox-header">
+            <div>
+              <h2 id="lightbox-title">Screenshot preview</h2>
+              <p id="lightbox-count" aria-live="polite"></p>
+            </div>
+
+            <button
+              type="button"
+              class="lightbox-control"
+              id="lightbox-close"
+              aria-label="Close screenshot preview"
+              autofocus
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </header>
+
+          <div class="lightbox-image-wrapper">
+            <img id="lightbox-image" alt="" />
+          </div>
+
+          <p id="lightbox-caption"></p>
+
+          <footer class="lightbox-footer">
+            <button
+              type="button"
+              class="button button-secondary"
+              id="lightbox-previous"
+            >
+              <span aria-hidden="true">&#8592;</span>
+              Previous
+            </button>
+
+            <a
+              class="button button-secondary"
+              id="lightbox-original"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View original
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+
+            <button
+              type="button"
+              class="button button-secondary"
+              id="lightbox-next"
+            >
+              Next
+              <span aria-hidden="true">&#8594;</span>
+            </button>
+          </footer>
+        </div>
+      </dialog>
+    </main>
 
     <!-- Site footer -->
     <footer class="site-footer">
