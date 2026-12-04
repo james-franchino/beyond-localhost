@@ -20,7 +20,7 @@ web development and self-hosting.
 
 - [Live Website](https://james-franchino.github.io/beyond-localhost/)
 - [GitHub Repository](https://github.com/james-franchino/beyond-localhost)
-- Project Presentation — Coming soon
+- [Project Presentation](https://www.youtube.com/watch?v=T3r1Li_GeWw)
 
 ## Why I Chose This Topic
 
